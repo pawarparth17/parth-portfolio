@@ -58,6 +58,8 @@ h1{margin:.1em 0 0;font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacin
 .fbox i{position:absolute;width:6px;height:6px;background:#fff;border:1.5px solid var(--blue)}
 .lg{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:#1d1d1d;color:#fff;font-size:9px;font-weight:700;vertical-align:-3px;margin-inline:2px}
 .lg.pa{background:#E85D2A}
+img.lg{display:inline-block;object-fit:contain;background:none;border-radius:4px}
+img.lg.pa{border-radius:5px}
 .bio{max-width:560px;margin:14px 0 0;color:#666;font-weight:400;font-size:16px;line-height:1.75}
 .bio b{color:#111}
 .ctas{position:relative;display:flex;gap:10px;margin-top:30px;min-height:56px}
@@ -83,7 +85,7 @@ h1{margin:.1em 0 0;font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacin
 .paper-act button+button{width:44px;padding:0;justify-content:center}
 .pol{position:relative;justify-self:center;width:min(330px,100%);background:#fff;padding:18px 18px 0;box-shadow:0 24px 60px rgba(60,30,10,.28);transform:rotate(5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);border:0;text-align:center}
 .pol:hover{transform:rotate(1deg) translateY(-6px) scale(1.02)}
-.pol .ph{aspect-ratio:1/1;display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:44px;font-weight:700;letter-spacing:-.04em;filter:grayscale(1)}
+.pol .ph{aspect-ratio:1/1;display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:44px;font-weight:700;letter-spacing:-.04em;background:#eee center/cover no-repeat}
 .pol figcaption{font:600 26px/1 Caveat,cursive;color:#333;padding:22px 0 26px}
 .fcur{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:flex-start;pointer-events:none;transition:transform 1s cubic-bezier(.6,0,.2,1);will-change:transform}
 .fcur span,.you span{font-size:11px;font-weight:600;color:#fff;padding:3px 7px;border-radius:3px;margin:20px 0 0 -2px;white-space:nowrap}
@@ -300,7 +302,7 @@ h1{margin:.1em 0 0;font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacin
  <a class="logo" href="#home">PP</a>
  <span class="chip"><b id="clock">--:--</b><span>IST</span><span class="sep">|</span><span class="wx" id="sky" aria-label="time of day"></span></span>
  <div class="links"><a href="#about" data-s="about">About</a><a href="#work" data-s="work">Work</a><a href="#photography" data-s="photography">Photography</a></div>
- <a class="cta" href="mailto:hello@parthpawar.com">Get in Touch</a>
+ <a class="cta" href="mailto:pawarparth17@gmail.com">Get in Touch</a>
 </nav>
 <div class="toast" id="toast"><i id="toastI">☼</i><span id="toastT">Hello! Thanks for stopping by.</span></div>
 <div class="you" id="you" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 8-7 2-3 7z" fill="#E5484D" stroke="#fff" stroke-width="1.2"/></svg><span>You</span></div>
@@ -314,9 +316,9 @@ h1{margin:.1em 0 0;font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacin
    <div class="greet" id="greet" aria-live="polite"><span>Namaste,</span></div>
    <h1>I am Parth Pawar <span class="wave" aria-hidden="true">👋</span></h1>
    <div class="role" id="role"><span class="fbox" id="fbox"><b>Text</b><i style="left:-4px;top:-4px"></i><i style="right:-4px;top:-4px"></i><i style="left:-4px;bottom:-4px"></i><i style="right:-4px;bottom:-4px"></i></span><span id="roleT" aria-label="Motion and Visual Designer at Beep AI"></span></div>
-   <p class="bio">Based in India, crafting motion and visuals for brands and products. Currently working at <span class="lg">B</span><b>Beep AI</b>. On the side, I'm building <span class="lg pa">P</span><b>Pacee</b>.</p>
+   <p class="bio">Based in India, crafting motion and visuals for brands and products. On the side, I'm building <img class="lg pa" src="img/pacee.png" alt=""><b>Pacee</b>.</p>
    <div class="ctas" id="ctas">
-    <a class="btn light" href="mailto:hello@parthpawar.com" id="sayhi">Say hi <span aria-hidden="true">👋</span></a>
+    <a class="btn light" href="mailto:pawarparth17@gmail.com" id="sayhi">Say hi <span aria-hidden="true">👋</span></a>
     <button class="btn dark" id="resumeBtn" type="button">Resume <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></button>
     <div class="printer" aria-hidden="true"></div>
     <div class="paper-clip" id="paperClip">
@@ -421,7 +423,7 @@ h1{margin:.1em 0 0;font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacin
   <div class="sub"><span class="label r">Products</span>
    <div class="row r">
     <div class="vis" style="background:#f6f1ec"><div class="phones"><div class="phone"><div style="background-image:linear-gradient(135deg,#ffd7b8,#e86a3a)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#ffe9c9,#f39b5b,#d9532a)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#f6c7a6,#c8502b)"></div></div></div></div>
-    <div class="info"><h3><span class="lg pa">P</span>Pacee</h3><div class="dt">Building now</div><p>The app Parth is building on the side. Product screens and screen recordings of its micro-interactions go here.</p><span class="badge">Side project</span><br><a class="lnk" href="#work">View case study ↗</a></div>
+    <div class="info"><h3><img class="lg pa" src="img/pacee.png" alt="">Pacee</h3><div class="dt">Building now</div><p>The app Parth is building on the side. Product screens and screen recordings of its micro-interactions go here.</p><span class="badge">Side project</span><br><a class="lnk" href="#work">View case study ↗</a></div>
    </div>
    <div class="row r">
     <div class="vis" style="background:#eef2f6"><div class="phones"><div class="phone"><div style="background-image:linear-gradient(135deg,#d6e4f5,#5b84c9)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#e5eefb,#7aa0de,#3d63a8)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#cfdcef,#4b6fb0)"></div></div></div></div>
@@ -448,9 +450,9 @@ h1{margin:.1em 0 0;font-size:clamp(38px,5vw,58px);line-height:1.05;letter-spacin
   <a href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 4H5.1z"/></svg>Twitter</a>
   <a href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4z"/></svg>LinkedIn</a>
   <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
-  <a href="mailto:hello@parthpawar.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>Email</a>
+  <a href="mailto:pawarparth17@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>Email</a>
  </div>
- <div class="mail">hello@parthpawar.com (placeholder address)</div>
+ <div class="mail">pawarparth17@gmail.com</div>
  <span class="loc">India</span>
 </footer>
 </main>
@@ -501,14 +503,14 @@ const rel=el=>{const h=hero.getBoundingClientRect(),r=el.getBoundingClientRect()
 const moveCur=(x,y,ms)=>{fcur.style.transitionDuration=(ms||1000)+'ms';fcur.style.transform=`translate(${x}px,${y}px)`;};
 async function figma(){
   const full='Motion & Visual Designer at ';
-  if(RM||innerWidth<860){roleT.innerHTML='Motion &amp; Visual Designer at <span class="lg">B</span>Beep AI';return;}
+  if(RM||innerWidth<860){roleT.innerHTML='Motion &amp; Visual Designer at <img class="lg" src="img/beep-mark.png" alt="">Beep AI';return;}
   roleT.textContent=full+'Beep AI';const w=role.getBoundingClientRect().width;roleT.textContent='';role.style.width=w+'px';
   moveCur(hero.clientWidth+40,-40,0);await sleep(900);
   const p=rel(role);moveCur(p.x-4,p.y-4,1100);await sleep(1200);
   fbox.style.opacity=1;fbox.style.transition='opacity .3s,width .9s cubic-bezier(.6,0,.2,1)';fbox.style.width='100%';moveCur(p.x+w,p.y+p.h,900);await sleep(1000);
   moveCur(p.x+4,p.y+p.h/2,500);await sleep(500);
   for(let i=1;i<=full.length;i++){roleT.textContent=full.slice(0,i);await sleep(38+Math.random()*40);}
-  roleT.innerHTML=full.replace('&','&amp;')+'<span class="lg">B</span>';await sleep(250);
+  roleT.innerHTML=full.replace('&','&amp;')+'<img class="lg" src="img/beep-mark.png" alt="">';await sleep(250);
   for(const c of 'Beep AI'){roleT.insertAdjacentText('beforeend',c);await sleep(60);}
   await sleep(900);fbox.style.opacity=0;role.style.width='';
   const pol=rel($('#pol'));moveCur(pol.x-70,pol.y+pol.h*.55,1400);await sleep(1500);fcur.classList.add('idle');
@@ -524,8 +526,8 @@ document.addEventListener('pointerleave',()=>you.style.opacity=0);
 you.querySelector('svg').style.opacity=0;
 
 /* ---------- Polaroid ---------- */
-const portraits=[['#c9b8a8','#6e5a4c'],['#b7c2c8','#4d5a62'],['#cfc2b0','#7a6450'],['#bdb3c9','#574d66']];
-let pi=0;const setPol=()=>{const [a,b]=portraits[pi];$('#polPh').style.background=`linear-gradient(160deg,${a},${b})`;$('#polPh').textContent='PP';$('#polCap').textContent=`me_0${pi+1}.jpeg`;};
+const portraits=[1,2,3,4].map(n=>`img/parth-0${n}.jpg`);portraits.forEach(u=>{const i=new Image();i.src=u;});
+let pi=0;const setPol=()=>{$('#polPh').style.backgroundImage=`url(${portraits[pi]})`;$('#polPh').setAttribute('role','img');$('#polPh').setAttribute('aria-label','Photo of Parth Pawar');$('#polCap').textContent=`me_0${pi+1}.jpeg`;};
 setPol();$('#pol').addEventListener('click',()=>{pi=(pi+1)%portraits.length;const p=$('#pol');p.style.transform='rotate(-3deg) scale(.96)';setTimeout(()=>{setPol();p.style.transform='';},180);});
 
 /* ---------- Resume printer ---------- */
@@ -552,7 +554,7 @@ $('#discard').addEventListener('click',async()=>{
   await sleep(900);refresh();busy=false;
 });
 $('#dl').addEventListener('click',e=>{e.target.textContent='PDF coming soon';});
-$('#sayhi').addEventListener('click',()=>{try{navigator.clipboard.writeText('hello@parthpawar.com')}catch(_){}});
+$('#sayhi').addEventListener('click',()=>{try{navigator.clipboard.writeText('pawarparth17@gmail.com')}catch(_){}});
 
 /* ---------- About tabs ---------- */
 const tabs=$$('#tabs button'),ind=$('#ind'),ab=$('#ab'),story=$('#story');
