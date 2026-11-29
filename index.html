@@ -248,10 +248,6 @@ img.lg.pa{border-radius:5px}
 .badge{display:inline-flex;gap:6px;align-items:center;margin:16px 8px 0 0;background:#FFF2C4;border:1px solid #f0dc8a;color:#7a5a00;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
 .lnk{display:inline-block;margin-top:18px;font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 .lnk:hover{opacity:.6}
-.story-card{margin-top:clamp(50px,7vw,80px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:center;background:#f7f7f7;border:1px solid #e6e6e6;border-radius:16px;padding:24px}
-.story-card .shot{height:130px;border-radius:10px;background:#fff;border:1px solid #e6e6e6;padding:14px;display:flex;flex-direction:column;gap:7px}
-.story-card .shot i{height:7px;border-radius:4px;background:#e9e9e9}
-.story-card p{margin:0;color:#444;font-size:16px;line-height:1.65}
 .sub{margin-top:clamp(70px,9vw,110px)}
 /* Pacee row */
 .pvis{position:relative;text-decoration:none;background:radial-gradient(70% 80% at 50% 45%,#4a1a07,#1d0f08 60%,#120B07);min-height:440px;overflow:hidden}
@@ -331,8 +327,7 @@ img.lg.pa{border-radius:5px}
  .paper-clip{position:relative;left:auto;top:-10px;margin-inline:auto;flex-basis:280px}
  .ctas:not(.printing) .paper-clip{position:absolute}
  .pol{width:240px;transform:rotate(4deg)}
- .row,.story-card{grid-template-columns:1fr}
- .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row, .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
  .card.reel,.s2,.s3,.s4{grid-column:span 2}.card.reel{grid-row:auto;min-height:0;aspect-ratio:16/9}.s4{aspect-ratio:16/10}.a916{aspect-ratio:4/5}
  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fcur{display:none}
@@ -476,18 +471,10 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
    </a>
    <div class="info"><h3><img class="lg" src="img/beep-mark.svg" alt="">Beep AI</h3><div class="dt">Motion &amp; Visual Designer · Now</div><p>Beep is an agentic AI assistant: you say what you need and it gets it done. I make it look and move that way, from launch films and product reels to app screens.</p><span class="badge" style="background:#EEF9D6;border-color:#d9efb0;color:#2b4300">12 films · 20 cuts</span><br><a class="lnk" href="beep.html">See the work ↗</a></div>
   </div>
-  <div class="story-card r">
-   <div><div style="font-weight:600;margin-bottom:12px">Story time</div><div class="shot"><i style="width:60%"></i><i></i><i style="width:85%"></i><i style="width:40%"></i></div></div>
-   <p>A short, true story that shows Parth's initiative goes here, with a screenshot as proof: the message he sent, the reel that got noticed, the moment a door opened.</p>
-  </div>
   <div class="sub"><span class="label r">Products</span>
    <div class="row r">
     <a class="vis pvis" href="pacee.html" aria-label="See the Pacee case study"><div class="pph"><span><img src="img/pacee/sports.webp" alt="" loading="lazy"></span><span><img src="img/pacee/home.webp" alt="" loading="lazy"></span><span><img src="img/pacee/level-set.webp" alt="" loading="lazy"></span></div><span class="bgo">View case study <b style="background:#EB551B">↗</b></span></a>
     <div class="info"><h3><img class="lg pa" src="img/pacee.png" alt="">Pacee</h3><div class="dt">Product design · In build</div><p>A sports app for finding players at your level and games near you, with a level system you can actually trust. I'm designing it end to end.</p><span class="badge" style="background:#FFE9DE;border-color:#f6cdb8;color:#9a3307">In build</span><br><a class="lnk" href="pacee.html">View case study ↗</a></div>
-   </div>
-   <div class="row r">
-    <div class="vis" style="background:#eef2f6"><div class="phones"><div class="phone"><div style="background-image:linear-gradient(135deg,#d6e4f5,#5b84c9)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#e5eefb,#7aa0de,#3d63a8)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#cfdcef,#4b6fb0)"></div></div></div></div>
-    <div class="info"><h3>Second app</h3><div class="dt">Product design</div><p>The second product: what it does, two or three key features, and the motion details Parth designed for it.</p><a class="lnk" href="#work">View case study ↗</a></div>
    </div>
   </div>
  </div>
@@ -504,12 +491,12 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
 
 <!-- FOOTER -->
 <footer class="foot" id="contact" data-bg="#FAF7F2" data-nav="light">
- <div class="bookscene"><div class="book closed" id="book"><div class="cover"></div><div class="pages"><div class="pg-l"><h3>PARTH'S NOTES</h3></div><div class="pg-r"><q>A favourite line that sums up how Parth sees work and life goes on this page.</q><b>— Parth Pawar</b></div></div></div></div>
+ <div class="bookscene"><div class="book closed" id="book"><div class="cover"></div><div class="pages"><div class="pg-l"><h3>PARTH'S NOTES</h3></div><div class="pg-r"><q>A user interface is like a joke. If you have to explain it, it’s not that good.</q><b>– Martin LeBlanc</b></div></div></div></div>
  <div class="social">
-  <a href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 4H5.1z"/></svg>Twitter</a>
-  <a href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4z"/></svg>LinkedIn</a>
-  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
-  <a href="mailto:pawarparth17@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>Email</a>
+  <a href="https://x.com/parth20023" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2h7l4.8 6.4zm-1.2 18h1.9L7.1 4H5.1z"/></svg>Twitter</a>
+  <a href="https://www.linkedin.com/in/parth-pawar-3820b91a5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4z"/></svg>LinkedIn</a>
+  <a href="https://www.instagram.com/pawarparth17" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+  <a href="mailto:pawarparth17@gmail.com?subject=Hi%20Parth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>Email</a>
  </div>
  <div class="mail">pawarparth17@gmail.com</div>
  <span class="loc">India</span>
