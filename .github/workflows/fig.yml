@@ -1,0 +1,16 @@
+name: fetch-fig
+on: push
+permissions: { contents: write }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p fig && cd fig
+          curl -fsL -o s1.png "https://www.figma.com/api/mcp/asset/64b7732f-e69b-48a2-942a-c024c0a5502f.png"
+          curl -fsL -o s2.png "https://www.figma.com/api/mcp/asset/2cc9b5d5-88c8-459a-9308-ca9cd68c126a.png"
+          curl -fsL -o s3.png "https://www.figma.com/api/mcp/asset/3453d394-34af-47d9-80b1-aaa1f9c0024c.png"
+          file *.png
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add . && git commit -m figma && git push
