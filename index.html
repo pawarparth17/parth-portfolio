@@ -169,13 +169,9 @@ img.lg.pa{border-radius:5px}
 .cam-hint{margin-top:18px;font-size:14px;color:#5b5048;text-align:center}
 
 /* NIGHT */
-.night{position:relative;min-height:110vh;display:grid;place-items:center;text-align:center;color:#f2f2f2;overflow:hidden}
-.stars,.night-stars{position:absolute;inset:0;pointer-events:none}
-.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
-@keyframes tw{50%{opacity:.15}}
-.shoot{position:absolute;width:220px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);transform:rotate(-20deg);opacity:0;animation:shoot 7s linear infinite}
-.shoot:nth-child(2){animation-delay:2.4s}.shoot:nth-child(3){animation-delay:4.8s}
-@keyframes shoot{0%{opacity:0;translate:0 0}2%{opacity:1}10%{opacity:0;translate:-420px 150px}100%{opacity:0;translate:-420px 150px}}
+.night{position:relative;min-height:110vh;min-height:110svh;display:grid;place-items:start center;align-content:start;padding-top:24svh;text-align:center;color:#f2f2f2;overflow:hidden;background:#03060f}
+.night-sky{position:absolute;inset:0;pointer-events:none}
+.night-sky canvas{position:absolute;left:0;top:0;display:block}
 .night h2{margin:0;font:italic 500 clamp(44px,7vw,92px)/1.05 Newsreader,serif;text-shadow:0 0 30px rgba(255,255,255,.35),0 0 80px rgba(255,255,255,.15)}
 .night p{max-width:640px;margin:26px auto 0;color:#c9c9c9;font-size:17px;padding-inline:20px}
 
@@ -401,8 +397,8 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
 </section>
 
 <!-- NIGHT -->
-<section class="night" data-bg="#0B0B0F" data-nav="dark">
- <div class="night-stars" id="stars"><i class="shoot" style="left:70%;top:18%"></i><i class="shoot" style="left:92%;top:40%"></i><i class="shoot" style="left:55%;top:8%"></i></div>
+<section class="night" data-bg="#03060F" data-nav="dark">
+ <div class="night-sky" aria-hidden="true"><canvas id="nsky"></canvas><canvas id="mtn"></canvas></div>
  <div class="wrap" style="position:relative">
   <h2 class="r" id="zoom">Sometimes, I zoom out.</h2>
   <p class="r">The best ideas rarely come from staring harder at the timeline. They come from stepping back, seeing how one small frame shapes the whole story, and remembering the person watching it.</p>
@@ -612,8 +608,129 @@ shut.addEventListener('click',()=>{
   p.addEventListener('click',()=>p.remove());$('#prints').appendChild(p);$('#prints').style.height='290px';
 });
 
-/* ---------- Starfield ---------- */
-{const s=$('#stars');let h='';for(let i=0;i<120;i++){const sz=Math.random()<.15?3:2;h+=`<i class="star" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${sz}px;height:${sz}px;opacity:${(.3+Math.random()*.7).toFixed(2)};animation-delay:${(-Math.random()*3).toFixed(2)}s;animation-duration:${(2+Math.random()*3).toFixed(2)}s"></i>`;}s.insertAdjacentHTML('beforeend',h);}
+/* ---------- Night sky: Milky Way + snowy mountains, drawn in code so it stays sharp at any resolution ---------- */
+{
+const sec=$('.night'),sky=$('#nsky'),mtn=$('#mtn');
+const sc=sky.getContext('2d'),mc=mtn.getContext('2d');
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gauss=r=>{let u=0;for(let i=0;i<4;i++)u+=r();return (u-2)/0.577};
+/* 2D value noise + ridged fractal, used for the mountain terrain */
+const P=new Uint8Array(512);{const r=rng(5),a=[...Array(256).keys()];for(let i=255;i>0;i--){const j=(r()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}for(let i=0;i<512;i++)P[i]=a[i&255];}
+const V=new Float32Array(256);{const r=rng(9);for(let i=0;i<256;i++)V[i]=r()*2-1;}
+const noise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,X=xi&255,Y=yi&255;
+ const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+ const a=V[P[P[X]+Y]],b=V[P[P[X+1]+Y]],c=V[P[P[X]+Y+1]],d=V[P[P[X+1]+Y+1]];
+ return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;};
+const ridged=(x,y)=>{let s=0,amp=.55,f=1;for(let o=0;o<5;o++){s+=amp*(1-Math.abs(noise(x*f,y*f)));f*=2.03;amp*=.5;}return s;};
+
+let W=0,H=0,D=1,tex=null,TX=0,TY=0,stars=null,bright=[],sprite=null,shots=[],nextShot=0,running=false,raf=0,lastW=0,lastH=0;
+const BAND=x=>H*(0.0+0.55*(x/W))+Math.sin(x/W*3.1)*H*0.035; /* Milky Way centre line: top-left down to the right */
+
+function makeSprite(){const s=document.createElement('canvas'),n=64;s.width=s.height=n;const g=s.getContext('2d');
+ const gr=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.07,'rgba(240,245,255,.95)');gr.addColorStop(.2,'rgba(170,195,255,.22)');gr.addColorStop(1,'rgba(150,180,255,0)');
+ g.fillStyle=gr;g.fillRect(0,0,n,n);return s;}
+
+function build(){
+ const r=sec.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);
+ D=Math.min(window.devicePixelRatio||1,3);
+ for(const c of[sky,mtn]){c.width=Math.round(W*D);c.height=Math.round(H*D);c.style.width=W+'px';c.style.height=H+'px';}
+ const R=rng(17);
+ /* sky texture with margin, so the slow rotation never shows an edge */
+ TX=W*.12;TY=H*.15;const tw=W+TX*2,th=H+TY*2;let td=D;if(tw*th*td*td>2.6e7)td=Math.sqrt(2.6e7/(tw*th));
+ tex=document.createElement('canvas');tex.width=Math.round(tw*td);tex.height=Math.round(th*td);
+ const t=tex.getContext('2d');t.scale(td,td);t.translate(TX,TY);
+ const bg=t.createLinearGradient(0,-TY,0,H+TY);bg.addColorStop(0,'#01030a');bg.addColorStop(.4,'#040a1d');bg.addColorStop(.66,'#081030');bg.addColorStop(.8,'#120f2c');bg.addColorStop(1,'#08060f');
+ t.fillStyle=bg;t.fillRect(-TX,-TY,tw,th);
+ const ang=Math.atan2(H*.55,W),ca=Math.cos(ang),bw=Math.max(W,H*1.4)*.085;
+ const blob=(x,y,rad,col,a)=>{const g=t.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);t.fillStyle=g;t.fillRect(x-rad,y-rad,rad*2,rad*2);};
+ t.globalCompositeOperation='lighter';
+ /* broad glow, then finer clumps */
+ for(let i=0;i<500;i++){const x=-TX+R()*tw,d=gauss(R)*bw,y=BAND(x)+d/ca;blob(x,y,bw*(.6+R()*1.2),R()<.3?'120,110,190':'90,115,190',.012+R()*.012);}
+ for(let i=0;i<2600;i++){const x=-TX+R()*tw,d=gauss(R)*bw*.7,y=BAND(x)+d/ca,core=Math.exp(-d*d/(bw*bw*.3));
+  blob(x,y,bw*(.05+R()*.28),R()<.2?'215,200,235':'175,195,240',(.008+R()*.03)*(.4+core));}
+ /* dark dust lanes */
+ t.globalCompositeOperation='source-over';
+ for(let i=0;i<1100;i++){const x=-TX+R()*tw,d=(gauss(R)*.45+.1)*bw,y=BAND(x)+d/ca,rad=bw*(.04+R()*.3);
+  const g=t.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,`rgba(2,4,12,${.06+R()*.16})`);g.addColorStop(1,'rgba(2,4,12,0)');t.fillStyle=g;t.fillRect(x-rad,y-rad,rad*2,rad*2);}
+ /* faint purple haze near the horizon */
+ const hz=t.createRadialGradient(W*.5,H*.82,0,W*.5,H*.82,W*.55);hz.addColorStop(0,'rgba(80,45,95,.28)');hz.addColorStop(1,'rgba(80,45,95,0)');t.fillStyle=hz;t.fillRect(-TX,-TY,tw,th);
+ /* star dust: thousands of tiny faint stars, mostly inside the band */
+ const pt=(x,y)=>{const s=.35+R()*.45;t.globalAlpha=.25+R()*.55;t.fillStyle=R()<.2?'#cfdcff':'#fff';t.fillRect(x,y,s,s);};
+ const nd=Math.round(W*H/55);for(let i=0;i<nd;i++){const x=-TX+R()*tw;if(R()<.6)pt(x,BAND(x)+gauss(R)*bw*.75/ca);else pt(x,-TY+R()*(H*.9+TY));}
+ t.globalAlpha=1;
+ /* sharp stars, drawn live each frame */
+ const ns=Math.round(W*H/420);stars=new Float32Array(ns*4);
+ for(let i=0;i<ns;i++){const x=-TX+R()*tw,y=R()<.45?BAND(x)+gauss(R)*bw*.8/ca:-TY+R()*(H*.9+TY);stars.set([x,y,.7+R()*R()*1.3,.45+R()*.55],i*4);}
+ bright=[];const nb=Math.round(W*H/7000);
+ for(let i=0;i<nb;i++){bright.push({x:-TX+R()*tw,y:-TY+R()*(H*.85+TY),s:1.6+R()*R()*6,a:.55+R()*.45,p:R()*6.28,sp:.7+R()*2.4,tw:.15+R()*.4});}
+ sprite=sprite||makeSprite();
+ drawMountains();lastW=W;lastH=H;
+}
+
+function ridge(R,pts,rough){ /* control points + midpoint displacement -> natural jagged ridgeline */
+ const VW=Math.max(W,H*1.6),ox=(W-VW)/2;let p=pts.map(([x,y])=>[ox+x*VW,y*H]);
+ for(let k=0;k<9;k++){const q=[];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1],dx=b[0]-a[0];q.push(a,[(a[0]+b[0])/2,(a[1]+b[1])/2+(R()-.5)*dx*rough]);}q.push(p[p.length-1]);p=q;rough*=.58;}
+ return p;}
+const sample=(p,x)=>{let lo=0,hi=p.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(p[m][0]<=x)lo=m;else hi=m;}const a=p[lo],b=p[hi],k=(x-a[0])/Math.max(1e-6,b[0]-a[0]);return a[1]+(b[1]-a[1])*k;};
+
+function drawMountains(){
+ const R=rng(31),c=mc;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+ const fill=(p,col)=>{c.beginPath();c.moveTo(0,H);p.forEach(([x,y])=>c.lineTo(x,y));c.lineTo(W,H);c.closePath();c.fillStyle=col;c.fill();};
+ /* far range: soft dark silhouette */
+ const far=ridge(R,[[0,.83],[.12,.8],[.22,.815],[.3,.84],[.45,.83],[.62,.8],[.78,.79],[.9,.76],[1,.75]],.45);
+ const fg=c.createLinearGradient(0,H*.74,0,H);fg.addColorStop(0,'#0e1328');fg.addColorStop(1,'#05060c');fill(far,fg);
+ /* main range: rendered pixel by pixel with lighting, so snow and rock faces read like the real thing */
+ const main=ridge(R,[[0,.87],[.1,.845],[.2,.86],[.3,.875],[.37,.82],[.44,.74],[.5,.655],[.535,.685],[.57,.71],[.62,.725],[.68,.715],[.74,.745],[.8,.735],[.87,.71],[.93,.69],[1,.7]],.34);
+ const X1=Math.round(W*D),Y1=Math.round(H*D),top=Math.min(...main.map(p=>p[1])),yTop=Math.max(0,Math.floor(top*D)-2);
+ const img=c.createImageData(X1,Y1-yTop),dt=img.data;
+ const base=H*.9,sx=1/(Math.max(W,H*1.6)*.035),cols=new Float32Array(X1),FD=H*.22;
+ for(let px=0;px<X1;px++)cols[px]=sample(main,px/D);
+ const lx=-.75,ly=-.45;
+ const sw=Math.max(2,Math.round(Math.max(W,H*1.6)*.012*D));
+ for(let px=0;px<X1;px++){const yr=cols[px],x=px/D,hgt=Math.max(0,(base-yr)/(base-top));
+  const dydx=(cols[Math.min(X1-1,px+sw)]-cols[Math.max(0,px-sw)])/(2*sw/D);
+  const dir=Math.tanh(-dydx*2.5); /* +1 on left-facing flanks (lit), -1 on right-facing (shade) */
+  const pyStart=Math.max(yTop,Math.ceil(yr*D));
+  for(let py=pyStart;py<Y1;py++){const y=py/D,dy=y-yr,i=((py-yTop)*X1+px)*4;
+   if(dy>FD){dt[i]=1;dt[i+1]=1;dt[i+2]=3;dt[i+3]=255;continue;}
+   const depth=dy/(H*.2);
+   /* gullies run down the fall line: down-left on lit flanks, down-right on shaded ones */
+   const u=(x+dy*dir*.75)*sx*2.4,v=depth*2.4+noise(x*sx*.5,depth)*.6;
+   const f=ridged(u,v),fx=ridged(u+.03,v)-f,fy=ridged(u,v+.03)-f;
+   let lit=(fx*lx+fy*ly)/Math.hypot(fx,fy,.05)*.4+.5+dir*.3;lit=lit<0?0:lit>1?1:lit;
+   let snow=(hgt*1.0-depth*1.7)+(f-.62)*1.5+noise(x*sx*.35,depth*1.5)*.25;snow=(snow-.1)*5.5;snow=snow<0?0:snow>1?1:snow;
+   const edge=Math.max(0,1-dy*D/1.2)*snow*16; /* thin highlight right on the skyline */
+   const k=.12+.88*Math.pow(1-dy/FD,1.4);
+   dt[i]=(6+snow*(18+lit*150)+edge)*k;dt[i+1]=(8+snow*(22+lit*158)+edge)*k;dt[i+2]=(16+snow*(40+lit*158)+edge)*k;dt[i+3]=255;}}
+ const tmp=document.createElement('canvas');tmp.width=X1;tmp.height=Y1-yTop;tmp.getContext('2d').putImageData(img,0,0);
+ c.setTransform(1,0,0,1,0,0);c.drawImage(tmp,0,yTop);c.setTransform(D,0,0,D,0,0);
+ /* foreground hills */
+ const front=ridge(R,[[0,.9],[.15,.915],[.3,.94],[.45,.925],[.6,.95],[.8,.93],[1,.915]],.22);
+ fill(front,'#020204');
+}
+
+function frame(ts){
+ const tm=ts/1000;sc.setTransform(D,0,0,D,0,0);
+ const rot=RM?0:Math.sin(tm/80)*.02; /* the whole sky turns slowly, like a long exposure */
+ const px=W*.5,py=H*.9;
+ sc.save();sc.translate(px,py);sc.rotate(rot);sc.translate(-px,-py);
+ sc.drawImage(tex,-TX,-TY,W+TX*2,H+TY*2);
+ sc.fillStyle='#fff';
+ for(let i=0;i<stars.length;i+=4){const s=stars[i+2];sc.globalAlpha=stars[i+3];sc.fillRect(stars[i]-s/2,stars[i+1]-s/2,s,s);}
+ for(const b of bright){sc.globalAlpha=b.a*(RM?1:1-b.tw+b.tw*Math.sin(tm*b.sp+b.p));const s=b.s*4;sc.drawImage(sprite,b.x-s/2,b.y-s/2,s,s);}
+ sc.globalAlpha=1;sc.restore();
+ /* shooting stars */
+ if(!RM&&tm>nextShot){const a=.18+Math.random()*.3;shots.push({x:W*(.08+Math.random()*.6),y:H*(.05+Math.random()*.35),a,l:W*(.05+Math.random()*.07),t0:tm,d:.6+Math.random()*.5});nextShot=tm+3+Math.random()*5;}
+ shots=shots.filter(s=>{const k=(tm-s.t0)/s.d;if(k>1)return false;const dist=W*.22*k,hx=s.x+Math.cos(s.a)*dist,hy=s.y+Math.sin(s.a)*dist,tx=hx-Math.cos(s.a)*s.l,ty=hy-Math.sin(s.a)*s.l;
+  const g=sc.createLinearGradient(hx,hy,tx,ty);const al=Math.sin(Math.PI*k);
+  g.addColorStop(0,`rgba(255,255,255,${al})`);g.addColorStop(.25,`rgba(210,225,255,${al*.55})`);g.addColorStop(1,'rgba(200,220,255,0)');
+  sc.strokeStyle=g;sc.lineWidth=1.4;sc.lineCap='round';sc.beginPath();sc.moveTo(hx,hy);sc.lineTo(tx,ty);sc.stroke();return true;});
+ if(running&&!RM)raf=requestAnimationFrame(frame);
+}
+build();frame(performance.now());
+new IntersectionObserver(([e])=>{running=e.isIntersecting;cancelAnimationFrame(raf);if(running)raf=requestAnimationFrame(frame);}).observe(sec);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=sec.getBoundingClientRect();if(Math.round(r.width)!==lastW||Math.abs(r.height-lastH)>2){build();frame(performance.now());}},200);});
+}
 
 /* ---------- Motion bento ---------- */
 const vids=[
