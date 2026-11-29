@@ -8,9 +8,26 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p fig && cd fig
-          curl -fsL -o s1.png "https://www.figma.com/api/mcp/asset/b6173017-ee7b-4c89-afcb-1c9bce54c7bc.png"
-          curl -fsL -o s2.png "https://www.figma.com/api/mcp/asset/418b7ce3-1dc1-421b-860e-0018a1cf3858.png"
-          curl -fsL -o s3.png "https://www.figma.com/api/mcp/asset/e72b24fb-0f4a-46bd-81d3-57cbb93fbac2.png"
+          while read n u; do curl -fsL -o "$n.png" "$u" || echo "FAIL $n"; done <<'L'
+          splash https://www.figma.com/api/mcp/asset/d25c8bbb-c0a1-403d-a8a2-c107d2a17c14.png
+          home https://www.figma.com/api/mcp/asset/62aa22f8-57b7-4885-b280-849366b2852f.png
+          profile https://www.figma.com/api/mcp/asset/30b3f994-d55e-41da-9c76-04c5f1274869.png
+          signup https://www.figma.com/api/mcp/asset/653d68f7-5d27-4e41-ae86-079256f13406.png
+          sports https://www.figma.com/api/mcp/asset/4c79f3ce-f1c0-41ab-906b-a16174d7ef56.png
+          level-area https://www.figma.com/api/mcp/asset/d3c5860d-5d03-49c9-8e0a-0a1a9f925f7d.png
+          games https://www.figma.com/api/mcp/asset/7e8e36e6-d779-411b-8215-f6b65ecf76da.png
+          meet-level https://www.figma.com/api/mcp/asset/197a25e7-0c74-496c-a615-d640214efd9e.png
+          self-assess https://www.figma.com/api/mcp/asset/80c208f2-98fc-44cb-96d6-2fa4ebe6e54d.png
+          level-set https://www.figma.com/api/mcp/asset/36884db0-9ea8-4e0b-9550-3a850a6da57d.png
+          record https://www.figma.com/api/mcp/asset/49f54c3c-1a96-42ee-b479-4df22fd236b6.png
+          waiting https://www.figma.com/api/mcp/asset/663fe916-7e03-4c42-8a25-4d3545d90250.png
+          confirmed https://www.figma.com/api/mcp/asset/dee8264c-77ea-41ab-9a0c-ef431d53002d.png
+          moved-up https://www.figma.com/api/mcp/asset/e0237b13-5776-4942-9d95-fff8f6ff7640.png
+          streak https://www.figma.com/api/mcp/asset/f9592021-c37d-451f-920e-cacd63a567f4.png
+          kudos https://www.figma.com/api/mcp/asset/9f73b51b-f54a-492a-8e16-ce001b3e0f98.png
+          level-detail https://www.figma.com/api/mcp/asset/9e01f8ef-6f77-4903-9038-49aa6397b998.png
+          how-levels https://www.figma.com/api/mcp/asset/92655e11-8faf-4c6c-b66d-86bdbef40165.png
+          L
           file *.png
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add . && git commit -m figma2 && git push
+          git add . && git commit -m pacee && git push
