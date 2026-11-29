@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacee · Parth Pawar</title>
+<meta name="description" content="Pacee, a sports app for finding players at your level and games near you. Product design case study, currently in build.">
+<link rel="icon" href="img/pacee.png">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,400;1,500&display=swap">
+<style>
+/*
+VOICE: honest, energetic, a builder showing work in progress.
+PICTURE: real Pacee screens on warm dark stages that echo the app's own splash glow.
+COLOUR: white page; Pacee orange #EB551B for accents; stages near-black #120B07 with an orange radial glow.
+TYPE: Satoshi; Newsreader italic for the accent word; Helvetica Neue for UI chrome (same as the home page).
+LAYOUT: reference = district case study: centered hero, intro, then numbered projects (title, 3 phones, paragraph).
+*/
+:root{--ink:#141414;--mut:#605a56;--o:#EB551B;--ol:#FFE9DE;--stage:#120B07;--line:#EEEAE7;--soft:#F7F5F3;--maxw:1150px}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;font:16px/1.6 Satoshi,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+.wrap{width:min(var(--maxw),100% - 2*max(5vw,20px));margin-inline:auto}
+.narrow{width:min(760px,100% - 2*max(5vw,20px));margin-inline:auto}
+.label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.01em}
+
+/* NAV */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:8px 8px 8px 12px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 34px rgba(60,20,0,.08),inset 0 1px 0 #fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
+.back{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;padding:6px 10px 6px 6px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(0,0,0,.05)}
+.back i{width:28px;height:28px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+.links{display:flex;gap:2px}
+.links a{text-decoration:none;font-size:14px;padding:9px 14px;border-radius:999px;transition:background .3s}
+.links a.on{background:rgba(235,85,27,.1);color:var(--o);font-weight:600}
+.cta{background:#111;color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:11px 16px;border-radius:999px;transition:transform .2s}
+.cta:hover{transform:scale(1.04)}
+
+/* HERO */
+.hero{position:relative;padding:clamp(140px,20vh,190px) 0 0;text-align:center}
+.hrow{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.tile{width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(235,85,27,.22),0 0 0 1px var(--line);overflow:hidden}
+.tile img{width:40px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--ol);color:#9a3307;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.chip b{width:7px;height:7px;border-radius:50%;background:var(--o);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(235,85,27,.18)}}
+.hero h1{margin:26px auto 0;max-width:900px;font-size:clamp(38px,5.4vw,64px);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+.hl{position:relative;white-space:nowrap;padding:0 .12em;isolation:isolate}
+.hl::before{content:"";position:absolute;inset:.12em -.02em .06em;background:var(--ol);border-radius:.18em;z-index:-1;transform-origin:left;transform:scaleX(var(--s,1));transition:transform 1.1s .5s cubic-bezier(.2,.8,.2,1)}
+.hero .sub{max-width:610px;margin:22px auto 0;color:var(--mut);font-size:18px;line-height:1.65}
+
+/* stage + phones */
+.stage{position:relative;border-radius:clamp(24px,3vw,40px);background:radial-gradient(70% 70% at 50% 42%,#5a1f08 0%,#2a1208 38%,var(--stage) 72%);overflow:hidden;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,140,90,.16) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(60% 60% at 50% 45%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 45%,#000,transparent);z-index:-1}
+.stage::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+.hstage{margin-top:clamp(40px,6vw,70px);padding:clamp(50px,7vw,90px) 16px 0;height:clamp(460px,58vw,720px)}
+.phones{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,3.5vw,50px)}
+.dev{position:relative;width:clamp(150px,21vw,280px);flex:none}
+.frame{position:relative;aspect-ratio:360/800;border-radius:clamp(24px,3.2vw,44px);padding:clamp(5px,.55vw,8px);background:linear-gradient(145deg,#3a3633,#0c0a09);box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.1)}
+.scr{position:relative;width:100%;height:100%;border-radius:clamp(19px,2.7vw,37px);overflow:hidden;background:#0b0b0b}
+.scr img{width:100%;height:auto;will-change:transform}
+.scr .sb{position:absolute;left:0;right:0;top:0;aspect-ratio:360/46;background-size:100% auto;background-position:top;background-repeat:no-repeat;z-index:1}
+.hstage .dev:nth-child(1),.hstage .dev:nth-child(3){margin-top:clamp(40px,6vw,90px)}
+.float{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.25);font-size:13px;font-weight:600;color:#111;white-space:nowrap;text-align:left;line-height:1.25}
+.float small{display:block;font-weight:500;color:#7a716c;font-size:11px}
+.float i{flex:none;font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--ol);color:var(--o);font-weight:700;font-size:13px}
+.f1{left:clamp(8px,8vw,120px);top:30%}.f2{right:clamp(8px,8vw,120px);top:22%}.f3{right:clamp(8px,10vw,150px);top:62%}
+.hstage{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+
+/* strip */
+.strip{margin-top:clamp(18px,3vw,30px);border-radius:28px;overflow:hidden;background:#1b120d;box-shadow:0 30px 70px rgba(60,20,0,.18)}
+.strip img{width:100%}
+
+/* INTRO */
+.intro{padding:clamp(70px,9vw,120px) 0 0}
+.intro p{font-size:18px;line-height:1.85;color:#3b3734;margin:0 0 22px}
+.intro p b{color:#111;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+.stats div{padding:18px;border-radius:18px;background:var(--soft)}
+.stats b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}.stats b span{color:var(--o)}
+.stats small{display:block;margin-top:6px;font-size:13px;color:var(--mut);line-height:1.4}
+.role{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.role div{padding:16px 18px;border-radius:16px;border:1px solid var(--line)}
+.role span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}.role b{display:block;margin-top:4px;font-size:15px;font-weight:600}
+.quote{margin:30px 0 0;padding:28px 30px;border-radius:22px;background:linear-gradient(135deg,#FFF3EC,#fff 70%);border:1px solid #fbe1d3;font:italic 400 clamp(22px,2.6vw,30px)/1.3 Newsreader,serif;color:#222}
+.quote small{display:block;margin-top:12px;font:500 13px Satoshi,sans-serif;color:var(--mut);font-style:normal}
+
+/* PROJECTS */
+.lead{text-align:center;padding-top:clamp(90px,11vw,140px)}
+.lead h2{margin:10px 0 0;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.1}
+.proj{padding-top:clamp(80px,10vw,130px)}
+.ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.ph .n{font:600 13px "Helvetica Neue",Helvetica,sans-serif;color:var(--o);letter-spacing:.1em}
+.ph h3{margin:0;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1}
+.ph .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.pstage{margin-top:28px;padding:clamp(40px,6vw,80px) 16px clamp(40px,6vw,80px)}
+.pstage .phones{align-items:center}
+.pstage .dev:nth-child(2){transform:translateY(-22px)}
+.ptext{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(20px,4vw,60px);margin-top:28px;align-items:start}
+.ptext p{margin:0 0 16px;font-size:17px;line-height:1.8;color:#3b3734}
+.ptext b{color:#111;font-weight:600}
+.side{display:grid;gap:10px}
+.side div{padding:16px 18px;border-radius:16px;background:var(--soft)}
+.side span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.side b{display:block;margin-top:4px;font-size:15px;line-height:1.45}
+.side .big{font-size:34px;letter-spacing:-.03em;color:var(--o);line-height:1.1}
+.cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:3;flex-wrap:nowrap}
+.cap span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f6e7df;font:500 12px "Helvetica Neue",Helvetica,sans-serif;white-space:nowrap;border:1px solid rgba(255,255,255,.08)}
+.home2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;padding:clamp(40px,6vw,70px) clamp(20px,4vw,60px)}
+.home2 .wide{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:perspective(1200px) rotateY(-8deg)}
+.home2 .wide img{width:100%}
+
+/* THREE SIGNALS */
+.sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.sc{position:relative;border-radius:28px;padding:26px;background:var(--soft);overflow:hidden;min-height:330px;display:flex;flex-direction:column}
+.sc h4{margin:0;font-size:22px;letter-spacing:-.02em}.sc p{margin:8px 0 0;color:var(--mut);font-size:15px;line-height:1.55}
+.sc .viz{flex:1;display:grid;place-items:center;margin-top:16px}
+.sc.dark{background:var(--stage);color:#fff}.sc.dark p{color:#c9b8ae}
+.dial text{font-family:Satoshi,sans-serif}
+.conf{width:100%;max-width:260px}
+.conf .seg{display:flex;gap:6px}.conf .seg i{flex:1;height:10px;border-radius:6px;background:#e6e0dc;transition:background .5s}
+.conf .seg i.on{background:var(--o)}
+.conf .row{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mut)}
+.conf .pill{display:inline-flex;margin-bottom:14px;padding:6px 11px;border-radius:999px;background:var(--ol);color:#9a3307;font-size:12px;font-weight:700}
+.ring text{font-family:Satoshi,sans-serif}
+
+/* NEXT */
+.next{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.next span{padding:11px 16px;border-radius:999px;border:1px dashed #e2cfc4;font-size:15px;font-weight:500;background:#fff}
+.next span b{color:var(--o);font-weight:700;margin-right:6px}
+
+/* END */
+.end{text-align:center;padding:clamp(110px,13vw,170px) 0 70px}
+.end h2{margin:0 auto;max-width:760px;font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.03em}
+.end p{color:var(--mut);margin:16px auto 0;max-width:520px}
+.btns{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.btn{height:54px;padding:0 24px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s;font-family:"Helvetica Neue",Helvetica,sans-serif}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:#111;color:#fff}.btn.light{background:#F2EFEC;color:#111}
+.foot{font-size:12px;color:#a39a94;margin-top:60px}
+
+.r{opacity:0;transform:translateY(30px)}
+.no-js .r{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .links{display:none}
+ .float{display:none}
+ .phones{gap:8px}.dev{width:31%}
+ .hstage{height:auto;padding-bottom:40px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .role,.sig,.ptext{grid-template-columns:1fr}
+ .home2{grid-template-columns:1fr;justify-items:center}.home2 .dev{width:52%}.home2 .wide{transform:none}
+ .cap{display:none}
+}
+@media (max-width:520px){.hl{white-space:normal}.cta{padding:10px 13px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+
+<nav class="nav" aria-label="Main">
+ <a class="back" href="index.html#work"><i>←</i>Parth</a>
+ <div class="links"><a href="#overview" data-s="overview">Overview</a><a href="#product" data-s="product">Product</a><a href="#levels" data-s="levels">Levels</a><a href="#trust" data-s="trust">Trust</a></div>
+ <a class="cta" href="mailto:pawarparth17@gmail.com">Get in Touch</a>
+</nav>
+
+<main>
+<header class="hero" id="overview">
+ <div class="wrap">
+  <div class="hrow"><span class="tile"><img src="img/pacee.png" alt="Pacee"></span><span class="chip"><b></b>In build · Pune</span></div>
+  <h1>Designing a sports app where you <span class="hl">never play alone</span> <em class="acc">again</em></h1>
+  <p class="sub">Pacee helps you find players at your level, join games near you, and actually trust the people you meet on court. I'm designing it end to end, from the first splash to the handshake after the match.</p>
+  <div class="stage hstage" id="hstage">
+   <div class="phones">
+    <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/splash.webp" alt="Pacee splash screen: Play never be alone again" width="1080" height="2400"></div></div></div>
+    <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/home.webp" alt="Pacee home: Ready to play? with sports and games near you" width="1080" height="2400"></div></div></div>
+    <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/profile.webp" alt="Pacee profile with level 3.14 and reliability 96%" width="1080" height="2400"></div></div></div>
+   </div>
+   <div class="float f1"><i>3/4</i><div>Badminton Doubles<small>1 spot left · 2.1 km</small></div></div>
+   <div class="float f2"><i>▲</i><div>Level 3.14<small>+0.14 after a confirmed match</small></div></div>
+   <div class="float f3"><i>✓</i><div>96% showed up<small>Reliability, tracked on its own</small></div></div>
+  </div>
+ </div>
+</header>
+
+<section class="intro narrow">
+ <p class="r"><b>Today, a casual game in Pune runs on WhatsApp groups.</b> Someone says they're "intermediate", so you call them to check. Half the group turns up late, and a stranger's level is a guess until you're already on court.</p>
+ <p class="r"><b>Pacee is a mobile app for finding a game, and the right people to play it with.</b> Pick your sport, see games near you with the spots left, join in a tap, or host your own. The harder part, and the part I care most about, is trust: how do you know a stranger is your level, and that they'll show up?</p>
+ <div class="quote r">The profile isn't the trust feature. What happens after the match is.<small>The idea the whole product is built on</small></div>
+ <div class="stats r">
+  <div><b>8</b><small>sports, from badminton to volleyball</small></div>
+  <div><b>4<span>/</span>4</b><small>players confirm every rated result</small></div>
+  <div><b>3</b><small>trust signals, never blended into one</small></div>
+  <div><b>17</b><small>screens shown here, many more in the file</small></div>
+ </div>
+ <div class="role r"><div><span>Role</span><b>Product &amp; visual design</b></div><div><span>Status</span><b>In build</b></div><div><span>Platform</span><b>Mobile app</b></div></div>
+</section>
+
+<div class="lead wrap r" id="product"><span class="label">Here are a few of the flows I designed</span><h2>From first tap to <em class="acc">final whistle</em></h2></div>
+
+<!-- 01 onboarding -->
+<section class="proj wrap">
+ <div class="ph r"><span class="n">01</span><h3>Never play alone</h3><span class="tag">Sign up &amp; setup</span></div>
+ <div class="stage pstage r"><div class="phones">
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/signup.webp" alt="Sign up screen over a court photo: Never play alone" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/sports.webp" alt="Setup step 1: What do you play? Sport tiles" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/level-area.webp" alt="Setup step 2: Your level and area, with distance and time chips" width="1080" height="2400" loading="lazy"></div></div></div>
+ </div><div class="cap"><span>Sign up</span><span>Pick your sports</span><span>Level &amp; area</span></div></div>
+ <div class="ptext r">
+  <div><p>Signing up should feel like walking onto a court, not filling a form. A real court photo sits behind a glass sheet, and Google sign-up skips straight to setup.</p><p>Setup is two short steps. Sports are big, tactile tiles you can multi-select. Then your level, home area, how far you'll travel and when you usually play. Those few chips mean the very first home screen already shows games that fit you. Every step can be skipped.</p></div>
+  <div class="side"><div><span>Steps to your first game</span><b class="big">2</b></div><div><span>Principle</span><b>Ask only what changes what we show you</b></div></div>
+ </div>
+</section>
+
+<!-- 02 home -->
+<section class="proj wrap">
+ <div class="ph r"><span class="n">02</span><h3>Ready to play?</h3><span class="tag">Home</span></div>
+ <div class="stage home2 r">
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/home.webp" alt="Home screen" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="wide"><img src="img/pacee/games.webp" alt="Games near you carousel: Badminton Doubles, Box Cricket, Football 7-a-side" width="2480" height="800" loading="lazy"></div>
+ </div>
+ <div class="ptext r">
+  <div><p>Home answers one question: <b>is there a game I can join tonight?</b> Pick a sport from the orbs, then find a game, create one, or book a venue.</p><p>Each game card carries the decision on its face: the venue and distance, time and date, how many spots are left, who's hosting and who already joined. A floating glass nav keeps Home, Discover, Venues and Chat within thumb reach.</p></div>
+  <div class="side"><div><span>On every game card</span><b>Spots left · distance · time · host · players</b></div><div><span>Principle</span><b>Decide from the card, not after three taps</b></div></div>
+ </div>
+</section>
+
+<!-- 03 levels -->
+<section class="proj wrap" id="levels">
+ <div class="ph r"><span class="n">03</span><h3>A number, not a word</h3><span class="tag">Level system</span></div>
+ <div class="stage pstage r"><div class="phones">
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/meet-level.webp" alt="Play. Confirm. Learn your level. Intro to level, confidence and reliability" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/level-set.webp" alt="Starting level set: dial at 3.00, provisional" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/self-assess.webp" alt="Where would you place yourself? Self-assessment" width="1080" height="2400" loading="lazy"></div></div></div>
+ </div><div class="cap"><span>Meet your level</span><span>Starting level</span><span>Self-assessment</span></div></div>
+ <div class="ptext r">
+  <div><p>"Intermediate" means something different to everyone. So Pacee gives each sport and format its own <b>level on a fixed scale</b>, and always shows how sure it is.</p><p>New players place themselves with a short self-assessment, and the app is honest about it: the level is marked <b>Provisional</b> until confirmed rated games teach Pacee more. The dial sweeps up from zero and the number rolls into place, so even the first level feels like a moment.</p></div>
+  <div class="side"><div><span>Starting level</span><b class="big">3.00</b></div><div><span>Principle</span><b>A confident 3.4 beats an unproven 4.0</b></div></div>
+ </div>
+</section>
+
+<!-- signals -->
+<section class="wrap proj" id="trust">
+ <div class="ph r"><span class="n">04</span><h3>Three things, never blended</h3><span class="tag">Trust model</span></div>
+ <p class="r" style="max-width:720px;margin:14px 0 0;color:var(--mut);font-size:17px;line-height:1.75">One "trust score" would hide exactly what you need to know. Is this a good game for me? Will they turn up? Pacee keeps the answers separate, everywhere they appear.</p>
+ <div class="sig">
+  <div class="sc dark r"><h4>Level</h4><p>How you play. Moves only with confirmed, rated results.</p>
+   <div class="viz"><svg class="dial" id="dial" viewBox="0 0 200 170" width="220"><path d="M30 140 A80 80 0 1 1 170 140" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round"/><path id="dialArc" d="M30 140 A80 80 0 1 1 170 140" fill="none" stroke="#EB551B" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/><text x="100" y="78" text-anchor="middle" fill="#c9b8ae" font-size="11" letter-spacing="2">LEVEL</text><text id="dialN" x="100" y="118" text-anchor="middle" fill="#fff" font-size="44" font-weight="700">0.00</text><text x="100" y="146" text-anchor="middle" fill="#3ddc84" font-size="12" font-weight="600">▲ 0.14</text></svg></div></div>
+  <div class="sc r"><h4>Confidence</h4><p>How much Pacee knows. Provisional means still learning, not beginner.</p>
+   <div class="viz"><div class="conf"><span class="pill">Provisional</span><div class="seg" id="seg"><i></i><i></i><i></i><i></i><i></i></div><div class="row"><span>4 rated games</span><span>Still learning</span></div></div></div></div>
+  <div class="sc r"><h4>Reliability</h4><p>How you show up. Tracked on its own, so it never changes your level.</p>
+   <div class="viz"><svg class="ring" viewBox="0 0 160 160" width="190"><circle cx="80" cy="80" r="62" fill="none" stroke="#ebe5e1" stroke-width="12"/><circle id="ringArc" cx="80" cy="80" r="62" fill="none" stroke="#2fbf6a" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 80 80)"/><text id="ringN" x="80" y="88" text-anchor="middle" fill="#111" font-size="32" font-weight="700">0%</text><text x="80" y="110" text-anchor="middle" fill="#8a807a" font-size="11">showed up</text></svg></div></div>
+ </div>
+</section>
+
+<!-- 05 confirm -->
+<section class="proj wrap">
+ <div class="ph r"><span class="n">05</span><h3>Trust is built after the match</h3><span class="tag">Record &amp; confirm</span></div>
+ <div class="stage pstage r"><div class="phones">
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/record.webp" alt="Record result: points for each game" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/waiting.webp" alt="Sent for confirmation: 2 of 4 confirmed" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/confirmed.webp" alt="Everyone confirmed: all 4 players agreed" width="1080" height="2400" loading="lazy"></div></div></div>
+ </div><div class="cap"><span>Record the score</span><span>Waiting for players</span><span>Everyone confirmed</span></div></div>
+ <div class="ptext r">
+  <div><p>This is the engine behind every number on a profile. One player records the score game by game, checks it, and sends it to the other three. <b>A level only moves when all four confirm.</b></p><p>Silence isn't approval: if someone doesn't reply in 48 hours, the result stays unverified and nobody's level moves. Each confirmation ticks in live, and the bar fills until it locks in. Anyone who disagrees can report a problem instead, and the result goes on hold.</p></div>
+  <div class="side"><div><span>Confirmations needed</span><b class="big">4 of 4</b></div><div><span>Principle</span><b>No self-reported numbers. Ever.</b></div></div>
+ </div>
+</section>
+
+<!-- 06 after -->
+<section class="proj wrap">
+ <div class="ph r"><span class="n">06</span><h3>Moments that feel earned</h3><span class="tag">After the match</span></div>
+ <div class="stage pstage r"><div class="phones">
+  <div class="dev"><div class="frame"><div class="scr long"><span class="sb" style="background-image:url(img/pacee/moved-up.webp)"></span><img src="img/pacee/moved-up.webp" alt="Your level moved up to 3.14, with why it moved" width="1080" height="2580" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/streak.webp" alt="Showed-up streak: 6 games in a row" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/kudos.webp" alt="Good game: send kudos to your players" width="1080" height="2400" loading="lazy"></div></div></div>
+ </div><div class="cap"><span>Level moved up</span><span>Showed-up streak</span><span>Kudos</span></div></div>
+ <div class="ptext r">
+  <div><p>Once a result is confirmed, the payoff lands. The dial sweeps from 3.00 to 3.14, and the screen explains <b>why it moved</b>: who you beat, how strong they were, and what the margin added.</p><p>Showing up gets its own reward, a streak that grows with every game you arrive on time for. Then you thank your players with kudos like "Fair play" or "Great rallies". These are small, warm moments that make people want to come back next week.</p></div>
+  <div class="side"><div><span>Level change, explained</span><b class="big">+0.14</b></div><div><span>Principle</span><b>Never move a number without saying why</b></div></div>
+ </div>
+</section>
+
+<!-- 07 profile -->
+<section class="proj wrap">
+ <div class="ph r"><span class="n">07</span><h3>A profile you can actually trust</h3><span class="tag">Profile &amp; history</span></div>
+ <div class="stage pstage r"><div class="phones">
+  <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/profile.webp" alt="Profile: Aarav Mehta, level 3.14, reliability 96%" width="1080" height="2400" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr long"><span class="sb" style="background-image:url(img/pacee/level-detail.webp)"></span><img src="img/pacee/level-detail.webp" alt="My levels: progression chart and recent results" width="1080" height="3540" loading="lazy"></div></div></div>
+  <div class="dev"><div class="frame"><div class="scr long"><span class="sb" style="background-image:url(img/pacee/how-levels.webp)"></span><img src="img/pacee/how-levels.webp" alt="How levels work: three separate things, what moves your level, what never does" width="1080" height="3639" loading="lazy"></div></div></div>
+ </div><div class="cap"><span>Profile</span><span>Level history</span><span>How levels work</span></div></div>
+ <div class="ptext r">
+  <div><p>Everything on the profile is earned somewhere else in the app. Level and reliability sit side by side, never merged. Your home court, how long you've played, your preferred side and when you usually play make scheduling easy too.</p><p>Each level has its own history: a progression chart, every rated result with the exact change, and a plain-language page explaining <b>what moves your level and what never does</b>. Social games, a break from playing, or attendance never touch it.</p></div>
+  <div class="side"><div><span>Separate levels for</span><b>Each sport, and singles vs doubles</b></div><div><span>Principle</span><b>If you can't explain it, don't show it</b></div></div>
+ </div>
+</section>
+
+<!-- next -->
+<section class="wrap lead">
+ <span class="label r">Still in build</span>
+ <h2 class="r">What I'm <em class="acc">designing next</em></h2>
+ <div class="next r"><span><b>→</b>Vouches from regular partners</span><span><b>→</b>Mutual players on every card</span><span><b>→</b>Weekly slot heatmap</span><span><b>→</b>Venue-verified players</span><span><b>→</b>Coach-certified levels</span><span><b>→</b>Profile photo step</span></div>
+</section>
+
+<section class="end wrap">
+ <img src="img/pacee.png" alt="" width="44" style="margin:0 auto 22px;border-radius:12px">
+ <h2 class="r">More screens, and the story behind them, soon.</h2>
+ <p class="r">Pacee is still being built. Happy to walk you through the full Figma file.</p>
+ <div class="btns r"><a class="btn dark" href="mailto:pawarparth17@gmail.com?subject=Hi%20Parth%20%E2%80%94%20Pacee">Get in Touch</a><a class="btn light" href="index.html#work">← Back to all work</a></div>
+ <div class="foot">Parth Pawar · Pacee · In build · Sample names and data in the screens</div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+document.body.classList.remove('no-js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null;
+if(window.Lenis&&!RM){lenis=new Lenis({lerp:.09,smoothWheel:true});
+ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);}
+ else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);}}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-20,duration:1.4}):t.scrollIntoView({behavior:'smooth'});}));
+
+/* nav state */
+const secs=['overview','product','levels','trust'].map(id=>$('#'+id));const links=$$('.links a');
+function onScroll(){const mid=innerHeight*.45;let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<=mid)cur=s.id;});links.forEach(a=>a.classList.toggle('on',a.dataset.s===cur));}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* signals: draw values */
+function signals(){
+ const arc=$('#dialArc'),n=$('#dialN'),seg=$$('#seg i'),ring=$('#ringArc'),rn=$('#ringN');
+ const o={l:0,r:0};
+ const draw=()=>{arc.setAttribute('stroke-dasharray',`${(o.l/7*100).toFixed(2)} 100`);n.textContent=o.l.toFixed(2);ring.setAttribute('stroke-dasharray',`${o.r.toFixed(2)} 100`);rn.textContent=Math.round(o.r)+'%';};
+ if(!window.gsap||RM){o.l=3.14;o.r=96;draw();seg.forEach((s,i)=>s.classList.toggle('on',i<2));return;}
+ ScrollTrigger.create({trigger:'.sig',start:'top 75%',once:true,onEnter:()=>{
+  gsap.to(o,{l:3.14,duration:1.8,ease:'power3.out',onUpdate:draw});
+  gsap.to(o,{r:96,duration:1.8,ease:'power3.out',delay:.3,onUpdate:draw});
+  seg.forEach((s,i)=>{if(i<2)setTimeout(()=>s.classList.add('on'),500+i*350);});
+ }});
+}
+
+/* long screens scroll themselves, status bar stays pinned */
+function longs(){
+ $$('.scr.long').forEach(scr=>{const img=scr.querySelector('img');
+  const go=()=>{const d=img.offsetHeight-scr.offsetHeight;if(d<=4)return;
+   const tl=gsap.timeline({repeat:-1,repeatDelay:.8,paused:true}).to(img,{y:-d,duration:Math.max(3,d/90),ease:'power1.inOut',delay:1.2}).to(img,{y:0,duration:1.4,ease:'power2.inOut',delay:1.2});
+   ScrollTrigger.create({trigger:scr,start:'top bottom',end:'bottom top',onToggle:s=>s.isActive?tl.play():tl.pause()});};
+  img.complete?go():img.addEventListener('load',go,{once:true});});
+}
+
+const hl=$('.hl');
+if(window.gsap&&window.ScrollTrigger&&!RM){
+ hl.style.setProperty('--s',0);requestAnimationFrame(()=>requestAnimationFrame(()=>hl.style.setProperty('--s',1)));
+ gsap.from('.hero .hrow, .hero h1, .hero .sub',{opacity:0,y:24,duration:1,ease:'power3.out',stagger:.1});
+ gsap.from('#hstage .dev',{y:160,opacity:0,duration:1.3,ease:'power3.out',stagger:.12,delay:.3});
+ gsap.from('#hstage .float',{scale:.6,opacity:0,duration:.8,ease:'back.out(1.7)',stagger:.15,delay:1.1});
+ gsap.to('#hstage .f1',{y:-10,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1});
+ gsap.to('#hstage .f2',{y:10,duration:3,ease:'sine.inOut',yoyo:true,repeat:-1});
+ gsap.to('#hstage .f3',{y:-8,duration:2.8,ease:'sine.inOut',yoyo:true,repeat:-1});
+ gsap.to('#hstage .phones',{yPercent:-6,ease:'none',scrollTrigger:{trigger:'#hstage',start:'top 60%',end:'bottom top',scrub:true}});
+ gsap.utils.toArray('.r').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ gsap.utils.toArray('.pstage').forEach(st=>gsap.from(st.querySelectorAll('.dev'),{y:90,rotate:i=>[-4,0,4][i],duration:1.2,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:st,start:'top 78%'}}));
+ gsap.from('.home2 .wide',{x:80,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.home2',start:'top 75%'}});
+ longs();signals();
+}else{$$('.r').forEach(el=>{el.style.opacity=1;el.style.transform='none';});signals();}
+}
+</script>
+</body>
+</html>

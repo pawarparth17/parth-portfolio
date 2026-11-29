@@ -253,6 +253,13 @@ img.lg.pa{border-radius:5px}
 .story-card .shot i{height:7px;border-radius:4px;background:#e9e9e9}
 .story-card p{margin:0;color:#444;font-size:16px;line-height:1.65}
 .sub{margin-top:clamp(70px,9vw,110px)}
+/* Pacee row */
+.pvis{position:relative;text-decoration:none;background:radial-gradient(70% 80% at 50% 45%,#4a1a07,#1d0f08 60%,#120B07);min-height:440px;overflow:hidden}
+.pph{display:flex;gap:14px;justify-content:center;align-items:center;padding:40px 20px;width:100%;height:100%}
+.pph span{width:clamp(96px,10vw,140px);aspect-ratio:360/800;border-radius:20px;padding:4px;background:linear-gradient(145deg,#3a3633,#0c0a09);box-shadow:0 24px 50px rgba(0,0,0,.45);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:16px}
+.pph span:nth-child(1){transform:translateY(24px) rotate(-6deg)}.pph span:nth-child(2){transform:translateY(-14px) scale(1.08);z-index:2}.pph span:nth-child(3){transform:translateY(24px) rotate(6deg)}
+.pvis:hover .pph span:nth-child(1){transform:translate(-10px,18px) rotate(-9deg)}.pvis:hover .pph span:nth-child(2){transform:translateY(-22px) scale(1.12)}.pvis:hover .pph span:nth-child(3){transform:translate(10px,18px) rotate(9deg)}
 /* Beep row */
 .bvis{position:relative;text-decoration:none;background:radial-gradient(110% 90% at 50% 0%,#F4F1FF,#F7F7F9 70%);min-height:440px;isolation:isolate}
 .bvis::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(95,63,222,.14) 1px,transparent 1.4px);background-size:20px 20px;-webkit-mask-image:radial-gradient(60% 60% at 50% 45%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 45%,#000,transparent);z-index:-1}
@@ -475,8 +482,8 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
   </div>
   <div class="sub"><span class="label r">Products</span>
    <div class="row r">
-    <div class="vis" style="background:#f6f1ec"><div class="phones"><div class="phone"><div style="background-image:linear-gradient(135deg,#ffd7b8,#e86a3a)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#ffe9c9,#f39b5b,#d9532a)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#f6c7a6,#c8502b)"></div></div></div></div>
-    <div class="info"><h3><img class="lg pa" src="img/pacee.png" alt="">Pacee</h3><div class="dt">Building now</div><p>The app Parth is building on the side. Product screens and screen recordings of its micro-interactions go here.</p><span class="badge">Side project</span><br><a class="lnk" href="#work">View case study ↗</a></div>
+    <a class="vis pvis" href="pacee.html" aria-label="See the Pacee case study"><div class="pph"><span><img src="img/pacee/sports.webp" alt="" loading="lazy"></span><span><img src="img/pacee/home.webp" alt="" loading="lazy"></span><span><img src="img/pacee/level-set.webp" alt="" loading="lazy"></span></div><span class="bgo">View case study <b style="background:#EB551B">↗</b></span></a>
+    <div class="info"><h3><img class="lg pa" src="img/pacee.png" alt="">Pacee</h3><div class="dt">Product design · In build</div><p>A sports app for finding players at your level and games near you, with a level system you can actually trust. I'm designing it end to end.</p><span class="badge" style="background:#FFE9DE;border-color:#f6cdb8;color:#9a3307">In build</span><br><a class="lnk" href="pacee.html">View case study ↗</a></div>
    </div>
    <div class="row r">
     <div class="vis" style="background:#eef2f6"><div class="phones"><div class="phone"><div style="background-image:linear-gradient(135deg,#d6e4f5,#5b84c9)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#e5eefb,#7aa0de,#3d63a8)"></div></div><div class="phone"><div style="background-image:linear-gradient(135deg,#cfdcef,#4b6fb0)"></div></div></div></div>
