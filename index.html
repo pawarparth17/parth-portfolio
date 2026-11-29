@@ -225,7 +225,10 @@ img.lg.pa{border-radius:5px}
 .reel .bar b{display:block;height:100%;width:0;background:#fff;animation:prog 12s linear infinite}
 @keyframes prog{to{width:100%}}
 .s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
-.h1{min-height:300px}.h2{min-height:330px}.h3{min-height:360px}.h4{min-height:270px}
+.a169{aspect-ratio:16/9;min-height:0}.a916{aspect-ratio:9/16;min-height:0}
+.bento .card{width:100%;justify-self:stretch}
+.card .pv{background-size:cover;background-position:center;animation:none}
+.card.reel video{opacity:1}.card.reel::after{height:100%;background:rgba(0,0,0,.35)}
 .card.gone{display:none}
 
 /* WORK */
@@ -304,7 +307,7 @@ img.lg.pa{border-radius:5px}
  .pol{width:240px;transform:rotate(4deg)}
  .row,.story-card{grid-template-columns:1fr}
  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
- .card.reel,.s2,.s3,.s4{grid-column:span 2}.card.reel{grid-row:auto;min-height:280px}
+ .card.reel,.s2,.s3,.s4{grid-column:span 2}.card.reel{grid-row:auto;min-height:0;aspect-ratio:16/9}.s4{aspect-ratio:16/10}.a916{aspect-ratio:4/5}
  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fcur{display:none}
  .hero-bg{width:100%}
@@ -431,8 +434,7 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
    </div>
    <span class="count" id="count"></span>
   </div>
-  <p class="ph-note">Placeholder tiles: Parth's videos drop in here and play on hover.</p>
-  <div class="bento" id="bento"></div>
+    <div class="bento" id="bento"></div>
  </div>
 </section>
 
@@ -616,24 +618,25 @@ shut.addEventListener('click',()=>{
 
 /* ---------- Motion bento ---------- */
 const vids=[
- {t:'Showreel 2026',c:'reel',cls:'reel',g:'linear-gradient(135deg,#2a1d17,#5a3423,#1b1b1b,#3d2a20)'},
- {t:'Launch reel',c:'brand',cls:'s2 h1',tag:'Brand',g:'linear-gradient(135deg,#3b2a6b,#8f6cf0,#2b1c4f)'},
- {t:'Logo animation',c:'brand',cls:'s2 h1',g:'linear-gradient(135deg,#0f3b3a,#37b39b,#0b2524)'},
- {t:'App onboarding flow',c:'product',cls:'s2 h2',tag:'Product',g:'linear-gradient(135deg,#f3e9dc,#e0b48a,#b5683f)'},
- {t:'Product feature promo',c:'product',cls:'s4 h2',g:'linear-gradient(135deg,#0d1b2a,#2d5f8a,#0b1320)'},
- {t:'Festive campaign',c:'brand',cls:'s3 h3',tag:'Brand',g:'linear-gradient(135deg,#d93b5a,#ff8a5b,#7a1734)'},
- {t:'Micro-interactions',c:'product',cls:'s3 h3',g:'linear-gradient(135deg,#e9eef5,#9fb3cf,#51698d)'},
- {t:'Kinetic type study',c:'personal',cls:'s2 h4',tag:'Personal',g:'linear-gradient(135deg,#151515,#d4ff3a,#151515)'},
- {t:'3D loop',c:'personal',cls:'s2 h4',g:'linear-gradient(135deg,#ffd4a8,#ff7a59,#8c3b6b)'},
- {t:'Explainer video',c:'brand',cls:'s2 h4',g:'linear-gradient(135deg,#203a2b,#6fb37d,#13241a)'}
+ {t:'Showreel 2026',c:'reel',src:'vid/showreel.mp4',loop:'vid/showreel-loop.mp4',po:'vid/showreel.jpg'},
+ {t:'Beep AI · Just say it',c:'product',cls:'s2 a169',tag:'Product',src:'vid/beep-perplexity.mp4',loop:'vid/beep-perplexity-loop.mp4',po:'vid/beep-perplexity.jpg'},
+ {t:'IND Skills · Milestone payments',c:'product',cls:'s2 a169',src:'vid/ind-milestone.mp4',loop:'vid/ind-milestone-loop.mp4',po:'vid/ind-milestone.jpg'},
+ {t:'Intro reel',c:'personal',cls:'s2 a916',tag:'Personal',src:'vid/parth-intro.mp4',loop:'vid/parth-intro-loop.mp4',po:'vid/parth-intro.jpg'},
+ {t:'Parth Kreates',c:'personal',cls:'s4',src:'vid/parthkreates.mp4',loop:'vid/parthkreates-loop.mp4',po:'vid/parthkreates.jpg'},
+ {t:'Beep AI · Brand reel',c:'brand',cls:'s3 a169',tag:'Brand',src:'vid/beep-ai-reel.mp4',loop:'vid/beep-ai-reel-loop.mp4',po:'vid/beep-ai-reel.jpg'},
+ {t:'Ripplecut · Brand film',c:'brand',cls:'s3 a169',src:'vid/ripplecut-film.mp4',loop:'vid/ripplecut-film-loop.mp4',po:'vid/ripplecut-film.jpg'},
+ {t:'IND Skills · Logo reveal',c:'brand',cls:'s4',tag:'Brand',src:'vid/ind-reveal.mp4',loop:'vid/ind-reveal-loop.mp4',po:'vid/ind-reveal.jpg'},
+ {t:'Maps concept reel',c:'product',cls:'s2 a916',tag:'Concept',src:'vid/google-maps.mp4',loop:'vid/google-maps-loop.mp4',po:'vid/google-maps.jpg'}
 ];
 const arr='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 $('#bento').innerHTML=vids.map((v,i)=>v.c==='reel'
- ?`<button class="card reel" data-i="${i}" data-c="all"><div class="pv" style="background-image:${v.g}"></div><div class="rt"><i style="left:-6px;top:-6px"></i><i style="right:-6px;top:-6px"></i><i style="left:-6px;bottom:-6px"></i><i style="right:-6px;bottom:-6px"></i>Show<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span>Reel</div><div class="bar"><b></b></div></button>`
- :`<button class="card ${v.cls}" data-i="${i}" data-c="${v.c}"><div class="pv" style="background-image:${v.g}"></div>${v.src?`<video src="${v.src}" muted loop playsinline preload="none"></video>`:''}${v.tag?`<span class="tag">${v.tag}</span>`:''}<span class="t">${v.t}</span><span class="ar">${arr}${arr}</span></button>`).join('');
+ ?`<button class="card reel" data-i="${i}" data-c="all" aria-label="Play showreel"><div class="pv" style="background-image:url(${v.po})"></div><video src="${v.loop}" poster="${v.po}" muted loop playsinline autoplay preload="metadata"></video><div class="rt"><i style="left:-6px;top:-6px"></i><i style="right:-6px;top:-6px"></i><i style="left:-6px;bottom:-6px"></i><i style="right:-6px;bottom:-6px"></i>Show<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span>Reel</div><div class="bar"><b></b></div></button>`
+ :`<button class="card ${v.cls}" data-i="${i}" data-c="${v.c}" aria-label="Play ${v.t}"><div class="pv" style="background-image:url(${v.po})"></div><video src="${v.loop}" poster="${v.po}" muted loop playsinline preload="none"></video>${v.tag?`<span class="tag">${v.tag}</span>`:''}<span class="t">${v.t}</span><span class="ar">${arr}${arr}</span></button>`).join('');
 const cards=$$('#bento .card');
 const setCount=()=>$('#count').textContent=cards.filter(c=>!c.classList.contains('gone')).length+' projects';setCount();
-cards.forEach(c=>{const v=c.querySelector('video');if(v){c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause());}});
+cards.filter(c=>!c.classList.contains('reel')).forEach(c=>{const v=c.querySelector('video');if(v){c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause());}});
+/* phones have no hover: play each loop while it is mostly on screen */
+if(!matchMedia('(hover:hover)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(!v)return;e.target.classList.toggle('inview',e.isIntersecting);e.isIntersecting?v.play().catch(()=>{}):v.pause();}),{threshold:.6});cards.forEach(c=>io.observe(c));}
 $$('#filters button').forEach(b=>b.addEventListener('click',()=>{
   $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
   const state=window.Flip?Flip.getState(cards):null;
@@ -649,7 +652,7 @@ $('#pgrid').innerHTML=photos.map((g,i)=>`<button class="pg r" data-i="${i}" aria
 /* ---------- Lightbox ---------- */
 const lb=$('#lb'),stage=$('#stage');let list=[],li=0,kind='';
 function show(){stage.innerHTML='';stage.classList.toggle('tall',kind==='photo');
-  if(kind==='video'){const v=vids[list[li]];if(v.src){const el=document.createElement('video');el.src=v.src;el.controls=true;el.autoplay=true;stage.appendChild(el);}else{stage.innerHTML=`<div class="pv" style="background-image:${v.g};background-size:200% 200%;animation:pan 9s ease-in-out infinite alternate"></div><div class="msg"></div>`;stage.querySelector('.msg').textContent=v.t+': video goes here';}}
+  if(kind==='video'){const v=vids[list[li]];if(v.src){const el=document.createElement('video');el.src=v.src;el.poster=v.po||'';el.controls=true;el.autoplay=true;el.playsInline=true;stage.appendChild(el);}else{stage.innerHTML=`<div class="pv" style="background-image:${v.g};background-size:200% 200%;animation:pan 9s ease-in-out infinite alternate"></div><div class="msg"></div>`;stage.querySelector('.msg').textContent=v.t+': video goes here';}}
   else{stage.innerHTML=`<div style="background:linear-gradient(170deg,${photos[list[li]]})"></div>`;}
   $('#lbc').textContent=`${li+1} / ${list.length}`;}
 function openLB(k,l,i){kind=k;list=l;li=i;show();lb.classList.add('open');lenis&&lenis.stop();$('#lbx').focus();}
