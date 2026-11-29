@@ -8,9 +8,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p fig && cd fig
-          curl -fsL -o s1.png "https://www.figma.com/api/mcp/asset/64b7732f-e69b-48a2-942a-c024c0a5502f.png"
-          curl -fsL -o s2.png "https://www.figma.com/api/mcp/asset/2cc9b5d5-88c8-459a-9308-ca9cd68c126a.png"
-          curl -fsL -o s3.png "https://www.figma.com/api/mcp/asset/3453d394-34af-47d9-80b1-aaa1f9c0024c.png"
+          curl -fsL -o s1.png "https://www.figma.com/api/mcp/asset/b6173017-ee7b-4c89-afcb-1c9bce54c7bc.png"
+          curl -fsL -o s2.png "https://www.figma.com/api/mcp/asset/418b7ce3-1dc1-421b-860e-0018a1cf3858.png"
+          curl -fsL -o s3.png "https://www.figma.com/api/mcp/asset/e72b24fb-0f4a-46bd-81d3-57cbb93fbac2.png"
           file *.png
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add . && git commit -m figma && git push
+          git add . && git commit -m figma2 && git push
