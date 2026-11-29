@@ -56,7 +56,7 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--p);letter-spacing:-.0
 .stats div{text-align:center}.stats b{display:block;font-size:26px;letter-spacing:-.02em}.stats span{font-size:13px;color:var(--mut)}
 
 /* fan of reels */
-.fan{position:relative;height:clamp(420px,44vw,600px);margin-top:clamp(40px,6vw,70px);perspective:1400px}
+.fan{position:relative;height:clamp(380px,38vw,540px);margin-top:clamp(10px,2vw,24px);perspective:1400px}
 .fan .ph{position:absolute;left:50%;bottom:-60px;width:clamp(150px,17vw,250px);aspect-ratio:9/16;border-radius:clamp(18px,2vw,28px);overflow:hidden;background:#eee;box-shadow:0 30px 70px rgba(30,15,90,.18),0 0 0 1px rgba(0,0,0,.04);transform-origin:50% 120%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .fan .ph video,.fan .ph img{width:100%;height:100%;object-fit:cover}
 .fan .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);pointer-events:none}
@@ -93,6 +93,7 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--p);letter-spacing:-.0
 .dev .scr img{width:100%;height:auto;will-change:transform}
 .dev .scr::before{content:"";position:absolute;top:8px;left:50%;width:30%;height:clamp(14px,1.6vw,22px);margin-left:-15%;border-radius:20px;background:#000;z-index:2}
 .dev:nth-child(2){margin-bottom:clamp(30px,5vw,70px)}
+.dev .sb{position:absolute;left:0;right:0;top:0;aspect-ratio:390/52;background:url(img/beep/screen-3.webp) top/100% auto no-repeat;z-index:1}
 .dev .tag{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#fff;box-shadow:0 12px 30px rgba(30,15,90,.14);font-size:13px;font-weight:600;white-space:nowrap}
 .dev .tag i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;background:var(--p)}
 .dev:nth-child(1) .tag{left:-14%;top:22%}
@@ -230,7 +231,7 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--p);letter-spacing:-.0
    <div class="phones">
     <div class="dev"><div class="frame"><div class="scr"><img src="img/beep/screen-1.webp" alt="Beep home screen: Good evening. What would you like me to handle?" width="1170" height="2556" loading="lazy" decoding="async"></div></div><span class="tag"><i>1</i>Say it</span></div>
     <div class="dev"><div class="frame"><div class="scr"><img src="img/beep/screen-2.webp" alt="Beep recommends one flight from Delhi to Bangalore with a Book Now button" width="1170" height="2556" loading="lazy" decoding="async"></div></div><span class="tag"><i>2</i>One pick, not twenty</span></div>
-    <div class="dev"><div class="frame"><div class="scr" id="longScr"><img src="img/beep/screen-3.webp" alt="Payment confirmed: booking summary with flight and passenger details" width="1170" height="3123" loading="lazy" decoding="async"></div></div><span class="tag"><i>✓</i>Booked</span></div>
+    <div class="dev"><div class="frame"><div class="scr" id="longScr"><span class="sb"></span><img src="img/beep/screen-3.webp" alt="Payment confirmed: booking summary with flight and passenger details" width="1170" height="3123" loading="lazy" decoding="async"></div></div><span class="tag"><i>✓</i>Booked</span></div>
    </div>
    <div class="steps">
     <div><span class="n">01 · INTENT</span><h3>Just say it</h3><p>The home screen greets you by time of day and asks one question. No menus, no categories. Type it, or say it.</p></div>
@@ -313,7 +314,6 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttr
 
 /* reels */
 const R=[
- {id:'intro',t:'Meet Beep',c:'launch',d:'1:13',h:1,v:0,s:'Intro film for the website'},
  {id:'agentic',t:'The future of commerce',c:'launch',d:'1:12',h:1,v:1,s:'Agentic Payment launch film'},
  {id:'agentic-dark',t:'The future of commerce, dark cut',c:'launch',d:'1:19',h:1,v:1,s:'Launch film, alternate grade'},
  {id:'just-say-it',t:'Just say it.',c:'product',d:'0:30',h:1,v:1,s:'Flight in one prompt'},
@@ -324,7 +324,8 @@ const R=[
  {id:'goa',t:"Don't refresh. Let Beep watch.",c:'fare',d:'0:52',h:1,v:1,s:'Fare watch, Delhi to Goa'},
  {id:'elevator',t:'Worried it might drop?',c:'fare',d:'0:22',h:0,v:1,s:'Fare watch reel'},
  {id:'set-it',t:'Set it. Forget it.',c:'fare',d:'0:22',h:0,v:1,s:'Fare watch reel'},
- {id:'mascot',t:"Hey, I'm Beep",c:'char',d:'0:29',h:1,v:1,s:'Mascot reel'}
+ {id:'mascot',t:"Hey, I'm Beep",c:'char',d:'0:29',h:1,v:1,s:'Mascot reel'},
+ {id:'intro',t:'Meet Beep',c:'launch',d:'1:13',h:1,v:0,s:'Intro film for the website'}
 ];
 const P='vid/beep/';
 const cats={launch:'Launch film',product:'Product reel',fare:'Fare watch',char:'Mascot'};
