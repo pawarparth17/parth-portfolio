@@ -253,6 +253,24 @@ img.lg.pa{border-radius:5px}
 .story-card .shot i{height:7px;border-radius:4px;background:#e9e9e9}
 .story-card p{margin:0;color:#444;font-size:16px;line-height:1.65}
 .sub{margin-top:clamp(70px,9vw,110px)}
+/* Beep row */
+.bvis{position:relative;text-decoration:none;background:radial-gradient(110% 90% at 50% 0%,#F4F1FF,#F7F7F9 70%);min-height:440px;isolation:isolate}
+.bvis::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(95,63,222,.14) 1px,transparent 1.4px);background-size:20px 20px;-webkit-mask-image:radial-gradient(60% 60% at 50% 45%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 45%,#000,transparent);z-index:-1}
+.bfan{position:relative;width:100%;height:100%;min-height:440px}
+.bfan span{position:absolute;left:50%;top:50%;width:clamp(120px,12vw,160px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#e9e7f3;box-shadow:0 24px 50px rgba(30,15,90,.18);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bfan video{width:100%;height:100%;object-fit:cover;display:block}
+.bfan span:nth-child(1){transform:translate(-50%,-50%) translateX(-62%) rotate(-9deg) scale(.9)}
+.bfan span:nth-child(2){transform:translate(-50%,-50%) translateY(-4%);z-index:2}
+.bfan span:nth-child(3){transform:translate(-50%,-50%) translateX(62%) rotate(9deg) scale(.9)}
+.bvis:hover .bfan span:nth-child(1){transform:translate(-50%,-50%) translateX(-92%) rotate(-12deg) scale(.92)}
+.bvis:hover .bfan span:nth-child(2){transform:translate(-50%,-50%) translateY(-8%) scale(1.04)}
+.bvis:hover .bfan span:nth-child(3){transform:translate(-50%,-50%) translateX(92%) rotate(12deg) scale(.92)}
+.btile{position:absolute;left:22px;top:22px;width:52px;height:52px;border-radius:15px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(95,63,222,.18);z-index:3}
+.btile img{width:26px}
+.bgo{position:absolute;right:20px;bottom:20px;z-index:3;display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:999px;background:#fff;color:#111;font-size:14px;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.08);transition:transform .3s}
+.bgo b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#5F3FDE;color:#fff;font-size:12px}
+.bvis:hover .bgo{transform:translateY(-3px)}
+@media (max-width:520px){.bvis,.bfan{min-height:360px}}
 
 /* PHOTOS */
 .photos{color:#f2f2f2;padding:clamp(80px,10vw,130px) 0}
@@ -347,7 +365,7 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
    <div class="greet" id="greet" aria-live="polite"><span>Namaste,</span></div>
    <h1>I am Parth Pawar <span class="wave" aria-hidden="true">👋</span></h1>
    <div class="role" id="role"><span class="fbox" id="fbox"><b>Text</b><i style="left:-4px;top:-4px"></i><i style="right:-4px;top:-4px"></i><i style="left:-4px;bottom:-4px"></i><i style="right:-4px;bottom:-4px"></i></span><span id="roleT" aria-label="Motion and Visual Designer at Beep AI"></span></div>
-   <p class="bio">Based in India, crafting motion and visuals for brands and products. At <img class="lg" src="img/beep-mark.png" alt=""><b>Beep AI</b>, I shape how the brand looks and moves, from launch reels to everyday visuals. On the side, I'm building <img class="lg pa" src="img/pacee.png" alt=""><b>Pacee</b>, a sports community app.</p>
+   <p class="bio">Based in India, crafting motion and visuals for brands and products. At <img class="lg" src="img/beep-mark.svg" alt=""><b>Beep AI</b>, I shape how the brand looks and moves, from launch reels to everyday visuals. On the side, I'm building <img class="lg pa" src="img/pacee.png" alt=""><b>Pacee</b>, a sports community app.</p>
    <div class="ctas" id="ctas">
     <a class="btn light" href="mailto:pawarparth17@gmail.com" id="sayhi">Say hi <span aria-hidden="true">👋</span></a>
     <button class="btn dark" id="resumeBtn" type="button">Resume <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></button>
@@ -444,8 +462,12 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
  <div class="wrap">
   <span class="label r">Work</span>
   <div class="row r">
-   <div class="vis"><div class="bigl">B</div></div>
-   <div class="info"><h3>Beep AI</h3><div class="dt">Now</div><p>Designing motion and visuals for Beep AI: launch reels, brand animation and the visual language across the product.</p><a class="lnk" href="#work">See the work ↗</a></div>
+   <a class="vis bvis" href="beep.html" aria-label="See the Beep AI work">
+    <div class="bfan"><span><video src="vid/beep/goa-v-loop.mp4" poster="vid/beep/goa-v.webp" muted loop playsinline preload="none"></video></span><span><video src="vid/beep/just-say-it-v-loop.mp4" poster="vid/beep/just-say-it-v.webp" muted loop playsinline preload="none"></video></span><span><video src="vid/beep/agentic-v-loop.mp4" poster="vid/beep/agentic-v.webp" muted loop playsinline preload="none"></video></span></div>
+    <span class="btile"><img src="img/beep-mark.svg" alt=""></span>
+    <span class="bgo">See the work <b>↗</b></span>
+   </a>
+   <div class="info"><h3><img class="lg" src="img/beep-mark.svg" alt="">Beep AI</h3><div class="dt">Motion &amp; Visual Designer · Now</div><p>Beep is an agentic AI assistant: you say what you need and it gets it done. I make it look and move that way, from launch films and product reels to app screens.</p><span class="badge" style="background:#EEF9D6;border-color:#d9efb0;color:#2b4300">12 films · 20 cuts</span><br><a class="lnk" href="beep.html">See the work ↗</a></div>
   </div>
   <div class="story-card r">
    <div><div style="font-weight:600;margin-bottom:12px">Story time</div><div class="shot"><i style="width:60%"></i><i></i><i style="width:85%"></i><i style="width:40%"></i></div></div>
@@ -533,14 +555,14 @@ const rel=el=>{const h=hero.getBoundingClientRect(),r=el.getBoundingClientRect()
 const moveCur=(x,y,ms)=>{fcur.style.transitionDuration=(ms||1000)+'ms';fcur.style.transform=`translate(${x}px,${y}px)`;};
 async function figma(){
   const full='Motion & Visual Designer at ';
-  if(RM||innerWidth<860){roleT.innerHTML='Motion &amp; Visual Designer at <img class="lg" src="img/beep-mark.png" alt="">Beep AI';return;}
+  if(RM||innerWidth<860){roleT.innerHTML='Motion &amp; Visual Designer at <img class="lg" src="img/beep-mark.svg" alt="">Beep AI';return;}
   roleT.textContent=full+'Beep AI';const w=role.getBoundingClientRect().width;roleT.textContent='';role.style.width=w+'px';
   moveCur(hero.clientWidth+40,-40,0);await sleep(900);
   const p=rel(role);moveCur(p.x-4,p.y-4,1100);await sleep(1200);
   fbox.style.opacity=1;fbox.style.transition='opacity .3s,width .9s cubic-bezier(.6,0,.2,1)';fbox.style.width='100%';moveCur(p.x+w,p.y+p.h,900);await sleep(1000);
   moveCur(p.x+4,p.y+p.h/2,500);await sleep(500);
   for(let i=1;i<=full.length;i++){roleT.textContent=full.slice(0,i);await sleep(38+Math.random()*40);}
-  roleT.innerHTML=full.replace('&','&amp;')+'<img class="lg" src="img/beep-mark.png" alt="">';await sleep(250);
+  roleT.innerHTML=full.replace('&','&amp;')+'<img class="lg" src="img/beep-mark.svg" alt="">';await sleep(250);
   for(const c of 'Beep AI'){roleT.insertAdjacentText('beforeend',c);await sleep(60);}
   await sleep(900);fbox.style.opacity=0;role.style.width='';
   const pol=rel($('#pol'));moveCur(pol.x-70,pol.y+pol.h*.55,1400);await sleep(1500);fcur.classList.add('idle');
@@ -642,6 +664,9 @@ $$('#filters button').forEach(b=>b.addEventListener('click',()=>{
   if(state)Flip.from(state,{duration:.6,ease:'power2.inOut',scale:true,absolute:true,onEnter:e=>gsap.fromTo(e,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.5}),onLeave:e=>gsap.to(e,{opacity:0,scale:.9,duration:.3})});
   setCount();
 }));
+
+/* ---------- Beep row: play the mini fan when it is on screen ---------- */
+{const bv=$$('.bfan video');if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>bv.forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause())),{threshold:.3}).observe($('.bvis'));}}
 
 /* ---------- Photos ---------- */
 const photos=[
