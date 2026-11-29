@@ -1,0 +1,39 @@
+name: fetch-beep
+on: push
+permissions: { contents: write }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p raw && cd raw
+          while read n id; do
+            curl -sL -o "$n.mp4" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            ls -la "$n.mp4"
+          done <<'L'
+          diwali-16x9 1UBM-QYqcPwzRhRAxIoFEC3Fm2e3tfom2
+          diwali-9x16 18eGHvli3Z6thyOZRV8LGhteCnmFHLmSD
+          agentic-16x9 1QwGXUcY-340xru6pcoRF8TcscCIsSMik
+          agentic-9x16 1dCMYZIYqumuz1ATWSQyLAUwvATqJtrst
+          reelv8-16x9 1Ok2tCLNAnSWvNYMT4NtJ3poA7HjzDFCZ
+          reelv8-9x16 1ojWOswTLt4Lt-F6i5PpLmd2bXsncEJmS
+          perplexity-16x9 1JdqKbhBUciTF2tZpo3Xv25tUNHkia6BV
+          perplexity-9x16 130OFP8e1KJakLgy9GBPxY5HIsBkS6tLu
+          sixthings-9x16 1Id9dF3fps4Dm-1LaN7RFAnv6IsTR5nK7
+          mascot-16x9 1a7MEwvIvEa6SLNiCp4mWvp77CCzgOBBd
+          mascot-9x16 1Ddx55QJ0zJkEpc1FI9AcomiD1g2NcSkr
+          intro-v2 17qpIBhr2tqo2v7qm-3TOpDHgjiVbXcKb
+          goa-9x16 1HarWxDRxBeu_PE9rIH_oyp_CsNjovLXJ
+          goa-16x9 1Ogv8BcBkijbxb9CTsEePjIrJy8hAB52b
+          farewatch-premium-9x16 1AJWd7fiEHrONiJ67dhSPCRINMi2CFSi8
+          farewatch-final-9x16 1r36OKkp_9FTgM0Q9bGHsxbaF133Qo440
+          aireel-9x16 1Who3RSOUb4ZFoTKLmA4jH_-xSUhEhbvW
+          aireel-16x9 1LWsHVXPvV5vXRK9Ol0hHb2xO4dZUlqCM
+          dark-16x9 1JY1MGeEelRAYs5uVxekqeX1zGpTvploa
+          dark-9x16 12vPWt8HVVjK8VCulhryfuX_kDNFB2eng
+          L
+          file *.mp4 | grep -v -i "ISO Media" || true
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add raw && git commit -m "raw beep videos" && git push
