@@ -1,0 +1,35 @@
+name: fetch-media
+on:
+  push:
+    branches: [media-src]
+    paths: ['.github/workflows/fetch-media.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: media-src }
+      - name: Download videos from Drive
+        run: |
+          mkdir -p raw
+          while read name id; do
+            curl -sSfL -o "raw/$name.mp4" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            ls -la "raw/$name.mp4"
+          done <<'LIST'
+          beep-perplexity 1JdqKbhBUciTF2tZpo3Xv25tUNHkia6BV
+          beep-agentic-dark 1JY1MGeEelRAYs5uVxekqeX1zGpTvploa
+          beep-ai-reel 1LWsHVXPvV5vXRK9Ol0hHb2xO4dZUlqCM
+          ripplecut-film 1qn_AZsbdKvlkfhWfylys9snTLGO4Olh5
+          ind-milestone 17ujZBbiiy00WBpbr9qO3JSht8KUU19ao
+          ind-reveal 1PZDBc6OPjjP6XmnQGi7XtTE-I1lvNFDA
+          parthkreates 10dYrGXJwtKRpxC_OwYHAiBVFOs5oJ3KU
+          parth-intro 1_igbSLgpCVcsbVy33tx5FiMPxQdSAOWb
+          google-maps 1_INl8v5tDGrE4jcO91yFR15hjxvTnbV2
+          LIST
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add raw && git commit -m "raw videos from Drive" && git push
