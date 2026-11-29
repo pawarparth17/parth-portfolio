@@ -6,30 +6,30 @@
 <title>Pacee · Parth Pawar</title>
 <meta name="description" content="Pacee, a sports app for finding players at your level and games near you. Product design case study, currently in build.">
 <link rel="icon" href="img/pacee.png">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,400;1,500&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap">
 <style>
 /*
 VOICE: honest, energetic, a builder showing work in progress.
 PICTURE: real Pacee screens on warm dark stages that echo the app's own splash glow.
 COLOUR: white page; Pacee orange #EB551B for accents; stages near-black #120B07 with an orange radial glow.
-TYPE: Satoshi; Newsreader italic for the accent word; Helvetica Neue for UI chrome (same as the home page).
+TYPE: Google Sans Flex only, for everything (as the reference case-study pages).
 LAYOUT: reference = district case study: centered hero, intro, then numbered projects (title, 3 phones, paragraph).
 */
-:root{--ink:#141414;--mut:#605a56;--o:#EB551B;--ol:#FFE9DE;--stage:#120B07;--line:#EEEAE7;--soft:#F7F5F3;--maxw:1150px}
+:root{--f:"Google Sans Flex",var(--f);--ink:#141414;--mut:#605a56;--o:#EB551B;--ol:#FFE9DE;--stage:#120B07;--line:#EEEAE7;--soft:#F7F5F3;--maxw:1150px}
 *{box-sizing:border-box;min-width:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
-body{margin:0;font:16px/1.6 Satoshi,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+body{margin:0;font:16px/1.6 var(--f);color:var(--ink);background:#fff;overflow-x:clip}
 a{color:inherit}img{display:block;max-width:100%}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--o);outline-offset:3px}
 .wrap{width:min(var(--maxw),100% - 2*max(5vw,20px));margin-inline:auto}
 .narrow{width:min(760px,100% - 2*max(5vw,20px));margin-inline:auto}
 .label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.01em}
+em.acc{font:inherit;font-style:normal;color:var(--o);letter-spacing:-.01em}
 
 /* NAV */
-.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:8px 8px 8px 12px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 34px rgba(60,20,0,.08),inset 0 1px 0 #fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:clamp(8px,2vw,22px);padding:8px 8px 8px 12px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 34px rgba(60,20,0,.08),inset 0 1px 0 #fff;font-family:var(--f);white-space:nowrap}
 .back{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;padding:6px 10px 6px 6px;border-radius:999px;transition:background .3s}
 .back:hover{background:rgba(0,0,0,.05)}
 .back i{width:28px;height:28px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
@@ -47,7 +47,7 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.0
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--ol);color:#9a3307;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .chip b{width:7px;height:7px;border-radius:50%;background:var(--o);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 5px rgba(235,85,27,.18)}}
-.hero h1{margin:26px auto 0;max-width:900px;font-size:clamp(38px,5.4vw,64px);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+.hero h1{margin:26px auto 0;max-width:900px;font-size:clamp(38px,5.4vw,64px);line-height:1.06;letter-spacing:-.025em;font-weight:600}
 .hl{position:relative;white-space:nowrap;padding:0 .12em;isolation:isolate}
 .hl::before{content:"";position:absolute;inset:.12em -.02em .06em;background:var(--ol);border-radius:.18em;z-index:-1;transform-origin:left;transform:scaleX(var(--s,1));transition:transform 1.1s .5s cubic-bezier(.2,.8,.2,1)}
 .hero .sub{max-width:610px;margin:22px auto 0;color:var(--mut);font-size:18px;line-height:1.65}
@@ -85,15 +85,15 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.0
 .role{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .role div{padding:16px 18px;border-radius:16px;border:1px solid var(--line)}
 .role span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}.role b{display:block;margin-top:4px;font-size:15px;font-weight:600}
-.quote{margin:30px 0 0;padding:28px 30px;border-radius:22px;background:linear-gradient(135deg,#FFF3EC,#fff 70%);border:1px solid #fbe1d3;font:italic 400 clamp(22px,2.6vw,30px)/1.3 Newsreader,serif;color:#222}
-.quote small{display:block;margin-top:12px;font:500 13px Satoshi,sans-serif;color:var(--mut);font-style:normal}
+.quote{margin:30px 0 0;padding:28px 30px;border-radius:22px;background:linear-gradient(135deg,#FFF3EC,#fff 70%);border:1px solid #fbe1d3;font:500 clamp(20px,2.2vw,26px)/1.4 var(--f);color:#222}
+.quote small{display:block;margin-top:12px;font:500 13px var(--f);color:var(--mut);font-style:normal}
 
 /* PROJECTS */
 .lead{text-align:center;padding-top:clamp(90px,11vw,140px)}
 .lead h2{margin:10px 0 0;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.1}
 .proj{padding-top:clamp(80px,10vw,130px)}
 .ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.ph .n{font:600 13px "Helvetica Neue",Helvetica,sans-serif;color:var(--o);letter-spacing:.1em}
+.ph .n{font:600 13px var(--f);color:var(--o);letter-spacing:.1em}
 .ph h3{margin:0;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1}
 .ph .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--mut)}
 .pstage{margin-top:28px;padding:clamp(40px,6vw,80px) 16px clamp(40px,6vw,80px)}
@@ -108,10 +108,13 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.0
 .side b{display:block;margin-top:4px;font-size:15px;line-height:1.45}
 .side .big{font-size:34px;letter-spacing:-.03em;color:var(--o);line-height:1.1}
 .cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:3;flex-wrap:nowrap}
-.cap span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f6e7df;font:500 12px "Helvetica Neue",Helvetica,sans-serif;white-space:nowrap;border:1px solid rgba(255,255,255,.08)}
+.cap span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f6e7df;font:500 12px var(--f);white-space:nowrap;border:1px solid rgba(255,255,255,.08)}
 .home2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;padding:clamp(40px,6vw,70px) clamp(20px,4vw,60px)}
-.home2 .wide{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:perspective(1200px) rotateY(-8deg)}
-.home2 .wide img{width:100%}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);align-items:center}
+.games figure{margin:0;border-radius:clamp(16px,2vw,26px);overflow:hidden;aspect-ratio:832/1058;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.games figure img{width:100%;height:100%;object-fit:cover}
+.games figure:nth-child(2){transform:translateY(-24px)}
+.games figure:hover{transform:translateY(-8px) scale(1.03)}.games figure:nth-child(2):hover{transform:translateY(-32px) scale(1.03)}
 
 /* THREE SIGNALS */
 .sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
@@ -119,13 +122,13 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.0
 .sc h4{margin:0;font-size:22px;letter-spacing:-.02em}.sc p{margin:8px 0 0;color:var(--mut);font-size:15px;line-height:1.55}
 .sc .viz{flex:1;display:grid;place-items:center;margin-top:16px}
 .sc.dark{background:var(--stage);color:#fff}.sc.dark p{color:#c9b8ae}
-.dial text{font-family:Satoshi,sans-serif}
+.dial text{font-family:var(--f)}
 .conf{width:100%;max-width:260px}
 .conf .seg{display:flex;gap:6px}.conf .seg i{flex:1;height:10px;border-radius:6px;background:#e6e0dc;transition:background .5s}
 .conf .seg i.on{background:var(--o)}
 .conf .row{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mut)}
 .conf .pill{display:inline-flex;margin-bottom:14px;padding:6px 11px;border-radius:999px;background:var(--ol);color:#9a3307;font-size:12px;font-weight:700}
-.ring text{font-family:Satoshi,sans-serif}
+.ring text{font-family:var(--f)}
 
 /* NEXT */
 .next{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
@@ -137,7 +140,7 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.0
 .end h2{margin:0 auto;max-width:760px;font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.03em}
 .end p{color:var(--mut);margin:16px auto 0;max-width:520px}
 .btns{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
-.btn{height:54px;padding:0 24px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s;font-family:"Helvetica Neue",Helvetica,sans-serif}
+.btn{height:54px;padding:0 24px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s;font-family:var(--f)}
 .btn:hover{transform:translateY(-2px)}
 .btn.dark{background:#111;color:#fff}.btn.light{background:#F2EFEC;color:#111}
 .foot{font-size:12px;color:#a39a94;margin-top:60px}
@@ -152,7 +155,7 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.0
  .hstage{height:auto;padding-bottom:40px}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .role,.sig,.ptext{grid-template-columns:1fr}
- .home2{grid-template-columns:1fr;justify-items:center}.home2 .dev{width:52%}.home2 .wide{transform:none}
+ .home2{grid-template-columns:1fr;justify-items:center}.home2 .dev{width:52%}
  .cap{display:none}
 }
 @media (max-width:520px){.hl{white-space:normal}.cta{padding:10px 13px}}
@@ -220,7 +223,7 @@ em.acc{font:italic 500 1.06em Newsreader,serif;color:var(--o);letter-spacing:-.0
  <div class="ph r"><span class="n">02</span><h3>Ready to play?</h3><span class="tag">Home</span></div>
  <div class="stage home2 r">
   <div class="dev"><div class="frame"><div class="scr"><img src="img/pacee/home.webp" alt="Home screen" width="1080" height="2400" loading="lazy"></div></div></div>
-  <div class="wide"><img src="img/pacee/games.webp" alt="Games near you carousel: Badminton Doubles, Box Cricket, Football 7-a-side" width="2480" height="800" loading="lazy"></div>
+  <div class="games"><figure><img src="img/pacee/game-1.webp" alt="Game card: Badminton Doubles, Smash Arena, 1 spot left" width="832" height="1058" loading="lazy"></figure><figure><img src="img/pacee/game-2.webp" alt="Game card: Box Cricket, PlayFit Arena, 4 spots left" width="832" height="1058" loading="lazy"></figure><figure><img src="img/pacee/game-3.webp" alt="Game card: Football 7-a-side, Goalpost Turf, 3 spots left" width="832" height="1058" loading="lazy"></figure></div>
  </div>
  <div class="ptext r">
   <div><p>Home answers one question: <b>is there a game I can join tonight?</b> Pick a sport from the orbs, then find a game, create one, or book a venue.</p><p>Each game card carries the decision on its face: the venue and distance, time and date, how many spots are left, who's hosting and who already joined. A floating glass nav keeps Home, Discover, Venues and Chat within thumb reach.</p></div>
@@ -367,7 +370,7 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
  gsap.to('#hstage .phones',{yPercent:-6,ease:'none',scrollTrigger:{trigger:'#hstage',start:'top 60%',end:'bottom top',scrub:true}});
  gsap.utils.toArray('.r').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
  gsap.utils.toArray('.pstage').forEach(st=>gsap.from(st.querySelectorAll('.dev'),{y:90,rotate:i=>[-4,0,4][i],duration:1.2,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:st,start:'top 78%'}}));
- gsap.from('.home2 .wide',{x:80,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.home2',start:'top 75%'}});
+ gsap.from('.games figure',{y:80,opacity:0,duration:1.1,ease:'power3.out',stagger:.12,scrollTrigger:{trigger:'.home2',start:'top 75%'}});
  longs();signals();
 }else{$$('.r').forEach(el=>{el.style.opacity=1;el.style.transform='none';});signals();}
 }
