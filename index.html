@@ -97,7 +97,7 @@ img.lg.pa{border-radius:5px}
 @media (hover:hover) and (pointer:fine){.you{display:block}}
 
 /* ABOUT */
-.about{position:relative;background:#fff;border-top:1px solid #ececec;padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,110px)}
+.about{position:relative;padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,110px)}
 .ab{width:min(760px,100% - 2*max(5vw,20px));margin-inline:auto;position:relative}
 .ab-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .tabs{position:relative;display:flex;gap:2px;background:#F0F0F0;border-radius:999px;padding:4px}
@@ -180,14 +180,13 @@ img.lg.pa{border-radius:5px}
 .night p{max-width:640px;margin:26px auto 0;color:#c9c9c9;font-size:17px;padding-inline:20px}
 
 /* SIMPLE */
-.simple{position:relative;overflow:hidden;text-align:center;color:#1e1e1e;background:#fff;padding-top:96px}
+.simple{position:relative;overflow:hidden;text-align:center;color:#1e1e1e;padding-top:96px}
 .simple .txt{position:relative;z-index:2;padding-top:clamp(40px,4.75vw,73px)}
 .simple h2{margin:0;font-weight:400;font-size:clamp(40px,6vw,76px);letter-spacing:-.03em;line-height:1.05}
 .simple .hand{font:600 clamp(42px,5.6vw,70px)/1.1 Caveat,cursive}
 .simple p{margin:22px auto 0;font-size:18px;color:#333;padding-inline:20px}
-.hills{position:relative;z-index:1;margin-top:clamp(-60px,-3vw,0px);line-height:0}
-.hills img{display:block;width:100%;height:auto;aspect-ratio:2880/1234;min-height:340px;object-fit:cover;object-position:50% 100%}
-.hills::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,0) 40%,rgba(255,255,255,.15) 55%,rgba(255,255,255,.4) 70%,rgba(255,255,255,.7) 85%,#fff 100%)}
+.hills{position:relative;margin-top:clamp(-60px,-3vw,0px);line-height:0}
+.hills img{display:block;width:100%;height:auto;aspect-ratio:2880/1234;min-height:340px;object-fit:cover;object-position:50% 100%;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.85) 60%,rgba(0,0,0,.45) 78%,transparent 100%);mask-image:linear-gradient(#000 45%,rgba(0,0,0,.85) 60%,rgba(0,0,0,.45) 78%,transparent 100%)}
 .bird{position:absolute;z-index:3;left:-60px;animation:fly linear infinite}
 .bird svg{display:block;width:34px;overflow:visible}
 .bird .w{transform-origin:17px 9px;animation:flap .5s ease-in-out infinite alternate}
@@ -401,7 +400,7 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
 </section>
 
 <!-- NIGHT -->
-<section class="night" data-bg="#0B0B0F" data-nav="dark">
+<section class="night" data-bg="#0A0A0A" data-nav="dark">
  <div class="night-stars" id="stars"><i class="shoot" style="left:70%;top:18%"></i><i class="shoot" style="left:92%;top:40%"></i><i class="shoot" style="left:55%;top:8%"></i></div>
  <div class="wrap" style="position:relative">
   <h2 class="r" id="zoom">Sometimes, I zoom out.</h2>
@@ -663,8 +662,13 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key
 
 /* ---------- Section backgrounds + nav ---------- */
 const secs=$$('[data-bg]'),nav=$('#nav'),links=$$('.links a');
+const nightSec=$('.night'),ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 function onScroll(){const mid=innerHeight*.5;let cur=secs[0];for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){cur=s;break;}}
-  document.body.style.backgroundColor=cur.dataset.bg;nav.classList.toggle('dark',cur.dataset.nav==='dark');
+  /* night: the page fades white -> black as it scrolls in, and back to white as it leaves (no hard edge) */
+  const vh=innerHeight,nr=nightSec.getBoundingClientRect();
+  const tIn=ease((vh-nr.top)/(vh*.75)),tOut=ease((vh*.7-nr.bottom)/(vh*.45)),t=tIn*(1-tOut);
+  if(t>0){const c=Math.round(255-(255-10)*t);document.body.style.transition='color .7s ease';document.body.style.backgroundColor=`rgb(${c},${c},${c})`;nav.classList.toggle('dark',t>.5);}
+  else{document.body.style.transition='';document.body.style.backgroundColor=cur.dataset.bg;nav.classList.toggle('dark',cur.dataset.nav==='dark');}
   const id=cur.id||(cur.previousElementSibling&&cur.previousElementSibling.id)||'';const key=cur.classList.contains('photos')?'photography':(cur.classList.contains('motion')||cur.classList.contains('work'))?'work':(cur.id==='about')?'about':'';
   links.forEach(a=>a.classList.toggle('on',a.dataset.s===key));}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
