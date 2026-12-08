@@ -11,7 +11,7 @@
 /*
 VOICE: warm, personal, quietly playful — a designer telling his story.
 IDEA: the page is one evening passing: sunset hero → dusk about → night → morning hills → work.
-PICTURE: illustrated dusk hill in the hero, real objects (polaroid, printer, instant camera, book).
+PICTURE: real objects (polaroid, printer that prints the real résumé, instant camera, book).
 COLOUR and TYPE: body bg shifts per section; Satoshi (Fontshare), Newsreader italic, Caveat.
 LAYOUT: single long scroll, 1150px content, bands full width, bento grid for motion.
 */
@@ -76,13 +76,12 @@ img.lg.pa{border-radius:5px}
 .paper-in{transform:translateY(-100%);transition:transform 1.8s cubic-bezier(.3,.55,.25,1)}
 .ctas.printed .paper-in{transform:none}
 .ctas.leaving .paper-in{transition-duration:.6s;transform:translateY(-100%)}
-.paper{width:280px;padding:22px 20px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.18);font-size:9px;line-height:1.4;color:#333}
-.paper h4{margin:0;font-size:14px;color:#111}.paper .ln{height:5px;background:#e6e6e6;border-radius:3px;margin:5px 0}
-.paper .sec{margin-top:12px;font-weight:700;font-size:8px;letter-spacing:.1em;color:#999}
+.paper{display:block;width:280px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.18);cursor:zoom-in}
+.paper img{display:block;width:100%;height:auto}
 .paper-act{display:flex;justify-content:center;gap:8px;padding:16px 0 6px;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s}
 .ctas.done .paper-act{opacity:1;transform:none}
-.paper-act button{border:1px solid #e6e6e6;border-radius:999px;height:44px;padding:0 18px;font-size:14px;font-weight:600;background:#fff;color:#111;box-shadow:0 4px 14px rgba(0,0,0,.12);display:inline-flex;align-items:center;gap:6px}
-.paper-act button+button{width:44px;padding:0;justify-content:center}
+.paper-act button,.paper-act a{text-decoration:none;border:1px solid #e6e6e6;border-radius:999px;height:44px;padding:0 18px;font-size:14px;font-weight:600;background:#fff;color:#111;box-shadow:0 4px 14px rgba(0,0,0,.12);display:inline-flex;align-items:center;gap:6px}
+.paper-act a+button{width:44px;padding:0;justify-content:center}
 .pol{position:relative;justify-self:center;width:min(330px,100%);background:#fff;padding:18px 18px 0;box-shadow:0 24px 60px rgba(60,30,10,.28);transform:rotate(5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);border:0;text-align:center}
 .pol:hover{transform:rotate(1deg) translateY(-6px) scale(1.02)}
 .pol .ph{aspect-ratio:1/1;display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:44px;font-weight:700;letter-spacing:-.04em;background:#eee center/cover no-repeat}
@@ -373,14 +372,8 @@ h1{font-family:Satoshi,system-ui,sans-serif;font-size:clamp(38px,3.49vw,56px);li
     <button class="btn dark" id="resumeBtn" type="button">Resume <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></button>
     <div class="printer" aria-hidden="true"></div>
     <div class="paper-clip" id="paperClip">
-     <div class="paper-in"><div class="paper">
-      <h4>Parth Pawar</h4><div style="color:#777">Motion &amp; Visual Designer · India</div>
-      <div class="sec">EXPERIENCE</div><b>Beep AI</b> — Motion &amp; Visual Designer<div class="ln" style="width:92%"></div><div class="ln" style="width:74%"></div>
-      <div class="sec">PROJECTS</div><b>Pacee</b><div class="ln" style="width:86%"></div><div class="ln" style="width:60%"></div>
-      <div class="sec">EDUCATION</div>B.E. Electronics &amp; Telecommunication<div class="ln" style="width:70%"></div>
-      <div class="sec">SKILLS</div><div class="ln" style="width:95%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:66%"></div>
-     </div>
-     </div><div class="paper-act"><button type="button" id="dl">Download <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button><button type="button" id="discard" aria-label="Discard printed resume">✕</button></div>
+     <div class="paper-in"><a class="paper" href="Parth-Pawar-Resume.pdf" target="_blank" rel="noopener" aria-label="Open Parth Pawar's résumé (PDF)"><img src="img/resume-page.webp" alt="Résumé of Parth Pawar, Product Designer" width="840" height="1189" decoding="async" fetchpriority="low"></a>
+     </div><div class="paper-act"><a id="dl" href="Parth-Pawar-Resume.pdf" download="Parth-Pawar-Resume.pdf">Download <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a><button type="button" id="discard" aria-label="Discard printed resume">✕</button></div>
     </div>
    </div>
   </div>
@@ -599,7 +592,6 @@ $('#discard').addEventListener('click',async()=>{
   await sleep(500);ctas.classList.remove('printed','leaving','printing');
   await sleep(900);refresh();busy=false;
 });
-$('#dl').addEventListener('click',e=>{e.target.textContent='PDF coming soon';});
 $('#sayhi').addEventListener('click',()=>{try{navigator.clipboard.writeText('pawarparth17@gmail.com')}catch(_){}});
 
 /* ---------- About tabs ---------- */
