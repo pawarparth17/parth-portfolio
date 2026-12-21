@@ -1,0 +1,393 @@
+{
+ "H": 18021,
+ "boxes": [
+  {
+   "t": "Leaveitwithme.",
+   "y": 98
+  },
+  {
+   "t": "Delegate anything. Get on with everything else.",
+   "y": 659
+  },
+  {
+   "t": "Busy morning? Here's how it goes with me.",
+   "y": 1281
+  },
+  {
+   "t": "Talk like you talk.",
+   "y": 2941
+  },
+  {
+   "t": "Flights and hotels, straight from the source.",
+   "y": 4124
+  },
+  {
+   "t": "I have my own browser. It works only for you.",
+   "y": 5307
+  },
+  {
+   "t": "I shop and pay, within your limits.",
+   "y": 6655
+  },
+  {
+   "t": "Every bill, handled. Every month.",
+   "y": 7902
+  },
+  {
+   "t": "Say the word. Consider it done.",
+   "y": 9068
+  },
+  {
+   "t": "I remember, so you don't have to.",
+   "y": 11033
+  },
+  {
+   "t": "You set the rules. I follow them.",
+   "y": 11699
+  },
+  {
+   "t": "Pays the way you pay.",
+   "y": 12454
+  },
+  {
+   "t": "Your life isn't training data.",
+   "y": 13003
+  },
+  {
+   "t": "Works with the apps you already use.",
+   "y": 13453
+  },
+  {
+   "t": "FAQ",
+   "y": 14524
+  },
+  {
+   "t": "So,whatshouldIhandlefirst?",
+   "y": 16582
+  },
+  {
+   "t": "Privacy Policy",
+   "y": 0
+  },
+  {
+   "t": "1. About this policy",
+   "y": 0
+  },
+  {
+   "t": "2. Who we are",
+   "y": 0
+  },
+  {
+   "t": "3. To Summarize",
+   "y": 0
+  },
+  {
+   "t": "4. Data we collect",
+   "y": 0
+  },
+  {
+   "t": "5. Beep's private browser and saved logins",
+   "y": 0
+  },
+  {
+   "t": "6. Connected accounts",
+   "y": 0
+  },
+  {
+   "t": "7. Payments and bills",
+   "y": 0
+  },
+  {
+   "t": "8. Memory, rules and your activity log",
+   "y": 0
+  },
+  {
+   "t": "9. How we use AI, and our service providers",
+   "y": 0
+  },
+  {
+   "t": "10. Google API Services: Limited Use",
+   "y": 0
+  },
+  {
+   "t": "11. Who we share data with",
+   "y": 0
+  },
+  {
+   "t": "12. Cookies and analytics on our website",
+   "y": 0
+  },
+  {
+   "t": "13. Security",
+   "y": 0
+  },
+  {
+   "t": "14. Where your data is stored",
+   "y": 0
+  },
+  {
+   "t": "15. How long we keep your data",
+   "y": 0
+  },
+  {
+   "t": "16. Your rights and choices",
+   "y": 0
+  },
+  {
+   "t": "17. If something goes wrong",
+   "y": 0
+  },
+  {
+   "t": "18. Age",
+   "y": 0
+  },
+  {
+   "t": "19. Grievance Officer",
+   "y": 0
+  },
+  {
+   "t": "20. Changes to this policy",
+   "y": 0
+  },
+  {
+   "t": "21. Governing law",
+   "y": 0
+  },
+  {
+   "t": "Terms of Service",
+   "y": 0
+  },
+  {
+   "t": "1. Agreement",
+   "y": 0
+  },
+  {
+   "t": "2. Who can use Beep",
+   "y": 0
+  },
+  {
+   "t": "3. What Beep is",
+   "y": 0
+  },
+  {
+   "t": "4. You authorise Beep to act for you",
+   "y": 0
+  },
+  {
+   "t": "5. Approvals, rules and mistakes",
+   "y": 0
+  },
+  {
+   "t": "6. AI has limits",
+   "y": 0
+  },
+  {
+   "t": "7. Your account and security",
+   "y": 0
+  },
+  {
+   "t": "8. Bookings and orders",
+   "y": 0
+  },
+  {
+   "t": "9. Payments",
+   "y": 0
+  },
+  {
+   "t": "10. Plans and billing",
+   "y": 0
+  },
+  {
+   "t": "11. Cancellations and refunds",
+   "y": 0
+  },
+  {
+   "t": "12. Acceptable use",
+   "y": 0
+  },
+  {
+   "t": "13. Your content",
+   "y": 0
+  },
+  {
+   "t": "14. Our content",
+   "y": 0
+  },
+  {
+   "t": "15. Third-party services",
+   "y": 0
+  },
+  {
+   "t": "16. New and \"coming soon\" features",
+   "y": 0
+  },
+  {
+   "t": "17. Disclaimers",
+   "y": 0
+  },
+  {
+   "t": "18. Limitation of liability",
+   "y": 0
+  },
+  {
+   "t": "19. Indemnity",
+   "y": 0
+  },
+  {
+   "t": "20. Suspension and closing your account",
+   "y": 0
+  },
+  {
+   "t": "21. Messages from us",
+   "y": 0
+  },
+  {
+   "t": "22. Complaints",
+   "y": 0
+  },
+  {
+   "t": "23. Changes to these Terms",
+   "y": 0
+  },
+  {
+   "t": "24. Law and disputes",
+   "y": 0
+  },
+  {
+   "t": "25. General",
+   "y": 0
+  },
+  {
+   "t": "26. Contact",
+   "y": 0
+  },
+  {
+   "t": "Delete your account and data",
+   "y": 0
+  },
+  {
+   "t": "How to delete your account",
+   "y": 0
+  },
+  {
+   "t": "Before you delete",
+   "y": 0
+  },
+  {
+   "t": "What we delete",
+   "y": 0
+  },
+  {
+   "t": "What we keep, and why",
+   "y": 0
+  },
+  {
+   "t": "Only want to remove some data?",
+   "y": 0
+  },
+  {
+   "t": "Questions",
+   "y": 0
+  },
+  {
+   "t": "Security at Beep",
+   "y": 0
+  },
+  {
+   "t": "My own private browser, just for you",
+   "y": 0
+  },
+  {
+   "t": "Your logins, locked away",
+   "y": 0
+  },
+  {
+   "t": "I never see your passwords for Google, Outlook or Slack",
+   "y": 0
+  },
+  {
+   "t": "Your money stays with regulated partners",
+   "y": 0
+  },
+  {
+   "t": "You set the rules",
+   "y": 0
+  },
+  {
+   "t": "How your data is protected",
+   "y": 0
+  },
+  {
+   "t": "Your data is yours",
+   "y": 0
+  },
+  {
+   "t": "Standards we're working towards",
+   "y": 0
+  },
+  {
+   "t": "If something goes wrong",
+   "y": 0
+  },
+  {
+   "t": "Found a security issue?",
+   "y": 0
+  },
+  {
+   "t": "Refunds and Cancellations",
+   "y": 0
+  },
+  {
+   "t": "How to cancel or ask for a refund",
+   "y": 0
+  },
+  {
+   "t": "Flights and hotels",
+   "y": 0
+  },
+  {
+   "t": "Shopping, food and other orders",
+   "y": 0
+  },
+  {
+   "t": "Bill payments",
+   "y": 0
+  },
+  {
+   "t": "Your Cashfree Pay wallet",
+   "y": 0
+  },
+  {
+   "t": "Failed or duplicate payments",
+   "y": 0
+  },
+  {
+   "t": "Paid plans",
+   "y": 0
+  },
+  {
+   "t": "If Beep made a mistake",
+   "y": 0
+  },
+  {
+   "t": "Delivery",
+   "y": 0
+  },
+  {
+   "t": "Contact us",
+   "y": 0
+  },
+  {
+   "t": "Grievance Officer",
+   "y": 0
+  },
+  {
+   "t": "What happens next",
+   "y": 0
+  },
+  {
+   "t": "Get in touch",
+   "y": 16921
+  }
+ ]
+}
