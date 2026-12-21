@@ -626,7 +626,7 @@ shut.addEventListener('click',()=>{
 
 /* ---------- Motion bento ---------- */
 const vids=[
- {t:'Showreel',c:'reel',g:'linear-gradient(135deg,#1b1b1b,#2a2a2a,#161616)'},
+ {t:'Showreel',c:'reel',g:'linear-gradient(135deg,#1b1b1b,#2a2a2a,#161616)',src:'vid/showreel.mp4',loop:'vid/showreel-loop.mp4',po:'vid/showreel.webp'},
  {t:'Beep AI · Just say it',c:'product',cls:'s2 a169',tag:'Product',src:'vid/beep-perplexity.mp4',loop:'vid/beep-perplexity-loop.mp4',po:'vid/beep-perplexity.webp'},
  {t:'IND Skills · Milestone payments',c:'product',cls:'s2 a169',src:'vid/ind-milestone.mp4',loop:'vid/ind-milestone-loop.mp4',po:'vid/ind-milestone.webp'},
  {t:'Parth Kreates',c:'personal',cls:'s4',tag:'Personal',src:'vid/parthkreates.mp4',loop:'vid/parthkreates-loop.mp4',po:'vid/parthkreates.webp'},
@@ -636,10 +636,12 @@ const vids=[
 ];
 const arr='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 $('#bento').innerHTML=vids.map((v,i)=>v.c==='reel'
- ?`<button class="card reel" data-i="${i}" data-c="all" aria-label="Showreel coming soon"><div class="pv" style="background-image:${v.g}"></div><div class="rt"><i style="left:-6px;top:-6px"></i><i style="right:-6px;top:-6px"></i><i style="left:-6px;bottom:-6px"></i><i style="right:-6px;bottom:-6px"></i>Show<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span>Reel</div><div class="bar"><b></b></div></button>`
+ ?`<button class="card reel" data-i="${i}" data-c="all" aria-label="Play showreel"><div class="pv" style="background-image:url(${v.po})"></div><video src="${v.loop}" poster="${v.po}" muted loop playsinline autoplay preload="auto"></video><div class="rt"><i style="left:-6px;top:-6px"></i><i style="right:-6px;top:-6px"></i><i style="left:-6px;bottom:-6px"></i><i style="right:-6px;bottom:-6px"></i>Show<span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></span>Reel</div><div class="bar"><b></b></div></button>`
  :`<button class="card ${v.cls}" data-i="${i}" data-c="${v.c}" aria-label="Play ${v.t}"><div class="pv" style="background-image:url(${v.po})"></div><video src="${v.loop}" poster="${v.po}" muted loop playsinline preload="none"></video>${v.tag?`<span class="tag">${v.tag}</span>`:''}<span class="t">${v.t}</span><span class="ar">${arr}${arr}</span></button>`).join('');
 const cards=$$('#bento .card');
 const setCount=()=>$('#count').textContent=cards.filter(c=>!c.classList.contains('gone')).length+' projects';setCount();
+/* showreel loop plays whenever its card is on screen; the bar follows the loop */
+{const rc=cards.find(c=>c.classList.contains('reel')),rv=rc&&rc.querySelector('video'),rb=rc&&rc.querySelector('.bar b');if(rv){rb.style.animation='none';rb.style.transition='width .3s linear';rv.addEventListener('timeupdate',()=>{rb.style.width=(rv.currentTime/rv.duration*100||0)+'%';});if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?rv.play().catch(()=>{}):rv.pause()),{threshold:.25}).observe(rc);}}}
 cards.filter(c=>!c.classList.contains('reel')).forEach(c=>{const v=c.querySelector('video');if(v){c.addEventListener('mouseenter',()=>v.play().catch(()=>{}));c.addEventListener('mouseleave',()=>v.pause());}});
 /* phones have no hover: play each loop while it is mostly on screen */
 if(!matchMedia('(hover:hover)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(!v)return;e.target.classList.toggle('inview',e.isIntersecting);e.isIntersecting?v.play().catch(()=>{}):v.pause();}),{threshold:.6});cards.forEach(c=>io.observe(c));}
