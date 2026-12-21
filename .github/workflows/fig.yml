@@ -1,0 +1,16 @@
+name: fig
+on: {push: {branches: [fig-src]}}
+permissions: {contents: write}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p src
+          curl -fsSL -o src/level-area.png 'https://www.figma.com/api/mcp/asset/05a79d03-3cfb-4906-89b6-b737e51c8f58.png'
+          curl -fsSL -o src/home.png 'https://www.figma.com/api/mcp/asset/25332b54-84d6-4c8e-9717-c1ba13f78cd2.png'
+          curl -fsSL -o src/pay.png 'https://www.figma.com/api/mcp/asset/d87156bd-f103-4d4a-a775-dda4a37bb3ce.png'
+          curl -fsSL -o src/availability.png 'https://www.figma.com/api/mcp/asset/c7dbbe1a-ce15-4e35-a940-3fec6134b88a.png'
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add src; git commit -m "fig screens"; git push
