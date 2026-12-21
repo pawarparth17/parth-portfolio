@@ -1,4 +1,4 @@
-name: fig
+name: fetch-fig
 on: {push: {branches: [fig-src]}}
 permissions: {contents: write}
 jobs:
@@ -8,9 +8,27 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p src
-          curl -fsSL -o src/level-area.png 'https://www.figma.com/api/mcp/asset/05a79d03-3cfb-4906-89b6-b737e51c8f58.png'
-          curl -fsSL -o src/home.png 'https://www.figma.com/api/mcp/asset/25332b54-84d6-4c8e-9717-c1ba13f78cd2.png'
-          curl -fsSL -o src/pay.png 'https://www.figma.com/api/mcp/asset/d87156bd-f103-4d4a-a775-dda4a37bb3ce.png'
-          curl -fsSL -o src/availability.png 'https://www.figma.com/api/mcp/asset/c7dbbe1a-ce15-4e35-a940-3fec6134b88a.png'
+          curl -fsSL -o src/signup.png 'https://www.figma.com/api/mcp/asset/5e236b26-df52-46f1-b816-c4abca6e2e29.png' || echo FAIL signup
+          curl -fsSL -o src/sports.png 'https://www.figma.com/api/mcp/asset/d3e15356-f94e-4774-84e5-578a3a28b1aa.png' || echo FAIL sports
+          curl -fsSL -o src/level-area.png 'https://www.figma.com/api/mcp/asset/05a79d03-3cfb-4906-89b6-b737e51c8f58.png' || echo FAIL level-area
+          curl -fsSL -o src/home.png 'https://www.figma.com/api/mcp/asset/25332b54-84d6-4c8e-9717-c1ba13f78cd2.png' || echo FAIL home
+          curl -fsSL -o src/match.png 'https://www.figma.com/api/mcp/asset/12d202fa-5e1f-4b77-a693-7a45456d6cf6.png' || echo FAIL match
+          curl -fsSL -o src/joined.png 'https://www.figma.com/api/mcp/asset/b0d0b8ac-984a-418d-810e-1f63d57ac9a6.png' || echo FAIL joined
+          curl -fsSL -o src/host.png 'https://www.figma.com/api/mcp/asset/32753e24-45f5-41cf-8340-f3d4020dc724.png' || echo FAIL host
+          curl -fsSL -o src/live.png 'https://www.figma.com/api/mcp/asset/2514f1eb-06e0-4a2e-b1a0-bcf54f71688d.png' || echo FAIL live
+          curl -fsSL -o src/search.png 'https://www.figma.com/api/mcp/asset/8db8c1cf-e285-42f9-958a-69d80e9f2d10.png' || echo FAIL search
+          curl -fsSL -o src/courts.png 'https://www.figma.com/api/mcp/asset/b5f4c199-a51c-4994-a29f-afb1d3641c72.png' || echo FAIL courts
+          curl -fsSL -o src/court.png 'https://www.figma.com/api/mcp/asset/d9209ad1-3ed5-4a6b-b0be-6a0cc9dfa9ea.png' || echo FAIL court
+          curl -fsSL -o src/pay.png 'https://www.figma.com/api/mcp/asset/d87156bd-f103-4d4a-a775-dda4a37bb3ce.png' || echo FAIL pay
+          curl -fsSL -o src/player.png 'https://www.figma.com/api/mcp/asset/17ea593e-5ac9-4cc2-a4cb-c121d74e6fd6.png' || echo FAIL player
+          curl -fsSL -o src/players.png 'https://www.figma.com/api/mcp/asset/eec15d5c-a61a-4943-823a-96fa94aa3302.png' || echo FAIL players
+          curl -fsSL -o src/player-flip.png 'https://www.figma.com/api/mcp/asset/c9e568e9-3ab1-4f18-abff-1162afb75cdc.png' || echo FAIL player-flip
+          curl -fsSL -o src/fill.png 'https://www.figma.com/api/mcp/asset/2472343c-71a7-48c4-89fe-f494fb92b9b4.png' || echo FAIL fill
+          curl -fsSL -o src/profile.png 'https://www.figma.com/api/mcp/asset/67255276-6032-427e-b258-5024ba77eb0e.png' || echo FAIL profile
+          curl -fsSL -o src/edit-profile.png 'https://www.figma.com/api/mcp/asset/7df755d2-5fa5-49b1-868f-1fce20992817.png' || echo FAIL edit-profile
+          curl -fsSL -o src/availability.png 'https://www.figma.com/api/mcp/asset/c7dbbe1a-ce15-4e35-a940-3fec6134b88a.png' || echo FAIL availability
+          curl -fsSL -o src/chats.png 'https://www.figma.com/api/mcp/asset/9233a106-77cb-4d76-95e0-e5bae70fa154.png' || echo FAIL chats
+          curl -fsSL -o src/chat.png 'https://www.figma.com/api/mcp/asset/dfb993c9-3b40-4e2f-a0f3-8786f1d81c7c.png' || echo FAIL chat
+          curl -fsSL -o src/game-chat.png 'https://www.figma.com/api/mcp/asset/8b2b4d29-f5d6-4d1c-9b7f-af276ff083c3.png' || echo FAIL game-chat
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add src; git commit -m "fig screens"; git push
