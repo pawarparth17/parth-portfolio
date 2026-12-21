@@ -27,20 +27,20 @@ jobs:
             await p.close();
           }
           import fs from 'fs'; fs.mkdirSync('web', { recursive: true });
-          async function steps(name, w, h, dpr, mobile, ys) {
+          async function steps(name, w, h, dpr, mobile, ys, waits = {}) {
             const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, isMobile: mobile, hasTouch: mobile });
             await p.goto('https://www.beepnpay.com/', { waitUntil: 'networkidle', timeout: 90000 });
             await p.waitForTimeout(3500);
             let cur = 0, i = 0;
             for (const y of ys) {
               while (cur < y) { cur = Math.min(y, cur + 120); await p.evaluate(v => window.scrollTo(0, v), cur); await p.waitForTimeout(60); }
-              await p.waitForTimeout(2600);
+              await p.waitForTimeout(waits[i] || 2600);
               await p.screenshot({ path: `web/${name}-${String(++i).padStart(2, '0')}.png` });
             }
             await p.close();
           }
-          await steps('d', 1440, 900, 2, false, [0, 880, 1900, 3380, 7400, 8250, 9090, 10030, 10960, 11640, 13060, 14100, 15200, 18800]);
-          await steps('m', 390, 844, 3, true, [0, 1220, 2880, 6600, 11640]);
+          await steps('d', 1440, 900, 2, false, [0, 780, 1900, 3380, 7230, 8070, 8920, 9860, 10790, 11640, 12950, 14100, 15200, 18800], {2: 9000});
+          await steps('m', 390, 844, 3, true, [0, 1220, 2880, 6600, 11640], {1: 9000});
           await b.close();
           JS
           node shoot.mjs
