@@ -123,6 +123,28 @@ em.acc{font:inherit;font-style:normal;color:var(--p);letter-spacing:-.01em}
 .pills span{background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;box-shadow:0 2px 10px rgba(20,10,60,.06);display:inline-flex;gap:7px;align-items:center}
 .pills svg{width:14px;height:14px}
 
+
+/* WEBSITE */
+.wstage{padding:clamp(34px,5vw,70px) clamp(14px,4vw,70px) clamp(26px,3vw,40px)}
+.wwrap{position:relative;max-width:980px;margin:0 auto;padding-right:clamp(40px,9vw,120px)}
+.browser{position:relative;border-radius:clamp(12px,1.4vw,18px);background:#fff;box-shadow:0 40px 90px rgba(30,15,90,.18),0 0 0 1px rgba(30,15,90,.06);overflow:hidden}
+.bbar{display:flex;align-items:center;gap:7px;height:clamp(30px,3vw,40px);padding:0 14px;background:#F3F2F7;border-bottom:1px solid #E9E7F0}
+.bbar i{flex:none;width:10px;height:10px;border-radius:50%;background:#DCD9E4}
+.bbar .url{margin:0 auto;font-size:12px;color:#6b6878;background:#fff;padding:4px 16px;border-radius:999px;min-width:38%;text-align:center;text-decoration:none}
+.bview{position:relative;aspect-ratio:1440/900;background:#F6F6F8}
+.bview img,.wscr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s ease}
+.bview img.on,.wscr img.on{opacity:1}
+.wphone{position:absolute;right:0;bottom:clamp(-34px,-2.4vw,-12px);width:clamp(104px,17vw,206px);z-index:2}
+.wphone .wfr{aspect-ratio:390/844;border-radius:clamp(18px,2.6vw,34px);padding:clamp(4px,.5vw,7px);background:linear-gradient(145deg,#2b2b30,#0d0d10);box-shadow:0 30px 70px rgba(30,15,90,.25),inset 0 0 0 1px rgba(255,255,255,.08)}
+.wscr{position:relative;width:100%;height:100%;border-radius:clamp(14px,2.1vw,28px);overflow:hidden;background:#fff}
+.wtabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:clamp(44px,5vw,60px) auto 0;position:relative}
+.wtabs button{position:relative;overflow:hidden;border:0;background:rgba(255,255,255,.7);padding:9px 15px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut);transition:background .3s,color .3s}
+.wtabs button.on{color:var(--p);background:#fff;box-shadow:0 6px 18px rgba(30,15,90,.1)}
+.wtabs button b{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--p)}
+.wnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.wnotes .card h3{font-size:20px}.wnotes .card p{margin:8px 0 0;color:var(--mut);font-size:15px;line-height:1.6}
+.wcta{display:flex;justify-content:center;margin-top:28px}
+
 /* MOTION */
 .feat{position:relative;margin-top:clamp(40px,6vw,60px);border-radius:28px;overflow:hidden;aspect-ratio:16/9;background:#f1f1f4;box-shadow:0 30px 70px rgba(30,15,90,.12)}
 .feat video{width:100%;height:100%;object-fit:cover}
@@ -190,6 +212,7 @@ em.acc{font:inherit;font-style:normal;color:var(--p);letter-spacing:-.01em}
  .fan .ph:nth-child(4){transform:translateX(-50%) translateX(72%) translateY(24px) rotate(8deg)}
  .phones{gap:10px}.dev{width:31%}.dev .tag{display:none}
  .lb .pv,.lb .nx{top:auto;bottom:20px;margin:0}
+ .wnotes{grid-template-columns:1fr}.wwrap{padding-right:clamp(30px,10vw,60px)}.bbar .url{min-width:0}
 }
 @media (max-width:520px){.hl{white-space:normal}.cta{padding:10px 13px}.dev:nth-child(2){margin-bottom:24px}.stats b{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}}
@@ -199,7 +222,7 @@ em.acc{font:inherit;font-style:normal;color:var(--p);letter-spacing:-.01em}
 
 <nav class="nav" aria-label="Main">
  <a class="back" href="index.html#work"><i>←</i>Parth</a>
- <div class="links"><a href="#overview" data-s="overview">Overview</a><a href="#product" data-s="product">Product</a><a href="#motion" data-s="motion">Motion</a></div>
+ <div class="links"><a href="#overview" data-s="overview">Overview</a><a href="#product" data-s="product">Product</a><a href="#web" data-s="web">Website</a><a href="#motion" data-s="motion">Motion</a></div>
  <a class="cta" href="mailto:pawarparth17@gmail.com">Get in Touch</a>
 </nav>
 
@@ -220,7 +243,7 @@ em.acc{font:inherit;font-style:normal;color:var(--p);letter-spacing:-.01em}
  <p class="r"><b>Beep is an India-first agentic AI assistant.</b> You tell it what you need, in your own words, and it does the task instead of explaining how. It works in the background and only calls you back for three things: an OTP, a payment, or a decision that needs you.</p>
  <p class="r">That makes it hard to design for. The best part of the product is the part you never see. My job was to make that invisible work visible and trustworthy: in the app screens, in the way the brand moves, and in every reel that tells people what Beep does.</p>
  <div class="quote r">"I handed this off. It's handled."<small>The feeling every screen and every film is built around</small></div>
- <div class="role r"><div><span>Role</span><b>Motion &amp; Visual Designer</b></div><div><span>Worked on</span><b>Launch films, product reels, app UI</b></div><div><span>Team</span><b>App screens designed with Sakshi Gupta</b></div></div>
+ <div class="role r"><div><span>Role</span><b>Motion &amp; Visual Designer</b></div><div><span>Worked on</span><b>Launch films, product reels, app UI, website</b></div><div><span>Team</span><b>App screens designed with Sakshi Gupta</b></div></div>
 </section>
 
 <!-- PRODUCT -->
@@ -259,6 +282,27 @@ em.acc{font:inherit;font-style:normal;color:var(--p);letter-spacing:-.01em}
     <div class="pills"><span><svg viewBox="0 0 24 24" fill="none" stroke="#5F3FDE" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Soft, inside strokes</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#d48a00" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>Rounded pill chips</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#2a7fff" stroke-width="2"><path d="M4 12h16"/></svg>One line-icon style</span></div>
    </div>
   </div>
+ </div>
+</section>
+
+<!-- WEBSITE -->
+<section id="web">
+ <div class="sh wrap r"><span class="label">Website</span><h2>A homepage that talks <em class="acc">like Beep</em></h2><p>beepnpay.com is where people meet Beep before they download it. The whole site speaks in Beep's own voice, in the first person, and every section is one job it takes off your hands.</p></div>
+ <div class="wrap">
+  <div class="stage wstage r" id="wstage">
+   <div class="dots"></div>
+   <div class="wwrap">
+    <div class="browser"><div class="bbar"><i></i><i></i><i></i><a class="url" href="https://www.beepnpay.com/" target="_blank" rel="noopener">beepnpay.com</a></div><div class="bview" id="bview"><img src="img/beep/web/d1.webp" alt="Hero: Leave it with me, with the Beep mascot" width="2000" height="1250" loading="lazy" decoding="async" class="on"><img src="img/beep/web/d2.webp" alt="Delegate anything. Get on with everything else." width="2000" height="1250" loading="lazy" decoding="async"><img src="img/beep/web/d3.webp" alt="Busy morning? A live chat demo of Beep handling tasks" width="2000" height="1250" loading="lazy" decoding="async"><img src="img/beep/web/d4.webp" alt="Talk like you talk: Hindi, Hinglish, Tamil or English" width="2000" height="1250" loading="lazy" decoding="async"><img src="img/beep/web/d5.webp" alt="I have my own browser. It works only for you." width="2000" height="1250" loading="lazy" decoding="async"><img src="img/beep/web/d6.webp" alt="I shop and pay, within your limits" width="2000" height="1250" loading="lazy" decoding="async"><img src="img/beep/web/d7.webp" alt="Say the word. Consider it done." width="2000" height="1250" loading="lazy" decoding="async"><img src="img/beep/web/d8.webp" alt="Works with the apps you already use" width="2000" height="1250" loading="lazy" decoding="async"></div></div>
+    <div class="wphone" aria-hidden="true"><div class="wfr"><div class="wscr" id="wscr"><img src="img/beep/web/m1.webp" alt="Mobile hero: Leave it with me" width="780" height="1688" loading="lazy" decoding="async" class="on"><img src="img/beep/web/m2.webp" alt="Mobile: Busy morning chat demo" width="780" height="1688" loading="lazy" decoding="async"><img src="img/beep/web/m3.webp" alt="Mobile: Talk like you talk" width="780" height="1688" loading="lazy" decoding="async"><img src="img/beep/web/m4.webp" alt="Mobile: I shop and pay, within your limits" width="780" height="1688" loading="lazy" decoding="async"><img src="img/beep/web/m5.webp" alt="Mobile: You set the rules. I follow them." width="780" height="1688" loading="lazy" decoding="async"></div></div></div>
+   </div>
+   <div class="wtabs" id="wtabs" role="tablist" aria-label="Website sections"><button role="tab" data-m="0" aria-selected="true" class="on">Hero<b></b></button><button role="tab" data-m="0" aria-selected="false">Delegate<b></b></button><button role="tab" data-m="1" aria-selected="false">How it goes<b></b></button><button role="tab" data-m="2" aria-selected="false">Language<b></b></button><button role="tab" data-m="2" aria-selected="false">Own browser<b></b></button><button role="tab" data-m="3" aria-selected="false">Payments<b></b></button><button role="tab" data-m="3" aria-selected="false">Say the word<b></b></button><button role="tab" data-m="4" aria-selected="false">Your apps<b></b></button></div>
+  </div>
+  <div class="wnotes">
+   <div class="card r"><span class="label">Voice</span><h3>Beep does the talking</h3><p>Every headline is Beep speaking for itself: "Leave it with me." "I shop and pay, within your limits." "You set the rules. I follow them."</p></div>
+   <div class="card r"><span class="label">Proof</span><h3>Show the job, not a promise</h3><p>Each feature sits next to the app doing that exact job: a Goa trip booked, a grocery order paid, a bill handled before it's due.</p></div>
+   <div class="card r"><span class="label">Trust</span><h3>Answer the money question early</h3><p>Limits, approvals and who processes payments are on the page, then again in the FAQ: "Will you spend my money without asking?"</p></div>
+  </div>
+  <div class="wcta r"><a class="btn dark" href="https://www.beepnpay.com/" target="_blank" rel="noopener">Visit beepnpay.com ↗</a></div>
  </div>
 </section>
 
@@ -386,8 +430,19 @@ $('#lbx').onclick=closeLB;$('#lbn').onclick=()=>{li=(li+1)%list.length;show();};
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')$('#lbn').click();if(e.key==='ArrowLeft')$('#lbp').click();});
 
+/* website tour: tabs step through the site, phone follows */
+{const tabs=$$('#wtabs button'),di=$$('#bview img'),mi=$$('#wscr img'),D=3800;let k=0,t=null,inview=false;
+ function go(n){k=n;clearTimeout(t);
+  tabs.forEach((b,i)=>{const on=i===n;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);const x=b.querySelector('b');x.style.transition='none';x.style.width='0';});
+  di.forEach((im,i)=>im.classList.toggle('on',i===n));const m=+tabs[n].dataset.m;mi.forEach((im,i)=>im.classList.toggle('on',i===m));
+  if(RM||!inview)return;const bar=tabs[n].querySelector('b');requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition=`width ${D}ms linear`;bar.style.width='100%';}));
+  t=setTimeout(()=>go((k+1)%tabs.length),D);}
+ tabs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+ di.slice(1).concat(mi.slice(1)).forEach(im=>im.loading='eager');
+ new IntersectionObserver(e=>{inview=e[0].isIntersecting;inview?go(k):clearTimeout(t);},{threshold:.35}).observe($('#wstage'));}
+
 /* nav state */
-const secs=['overview','product','motion'].map(id=>$('#'+id));const links=$$('.links a');
+const secs=['overview','product','web','motion'].map(id=>$('#'+id));const links=$$('.links a');
 function onScroll(){const mid=innerHeight*.45;let cur='';secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)cur=s.id;});links.forEach(a=>a.classList.toggle('on',a.dataset.s===cur));}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
